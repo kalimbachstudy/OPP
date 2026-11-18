@@ -1,0 +1,99 @@
+* {
+    outline: 1px solid red;
+    box-sizing: border-box;
+}
+:root{
+    --body: #E6DECA;
+    --body2: #E8D1B2;
+    --dark_brown: #9F6F3F;
+    --dark_green: #3F4B0A;
+}
+body{
+    background-color: var(--body);
+    width: 100%;
+}
+.body_home_admin{
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+    padding: 0%;
+}
+.sidebar_home_admin{
+    background-color: var(--body2);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+    width: 200px;
+    border-right: 1px solid var(--dark_brown);
+    padding-top: 25px;
+}
+.admin_sidebar_home, .group_sidebar_home, .notifications_sidebar_home_admin{
+    width: 120px;
+    height: 80px;
+    border-bottom: 1px solid var(--dark_brown);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.admin_sidebar_home{
+
+}
+.group_sidebar_home{}
+.notifications_sidebar_home_admin{}
+.a1_profile{
+    font-size: 18px;
+    font-family: Inter;
+    color: var(--dark_green);
+    margin: 0%;
+    padding: 0%;
+}
+.user-cog, .users-round, .bell{
+    color: var(--dark_green);
+    height: 30px;
+    width: 30px;
+    margin: 0%;
+}
+.settings{
+    color: var(--dark_green);
+    height: 35px;
+    width: 35px;
+}
+.rotate-ccw-clock{
+    color: var(--dark_green);
+    height: 15px;
+    width: 15px;
+}
+.header_home_admin{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: right;
+    height: 60px;
+    padding-right: 40px;
+    padding-top: 10px;
+}
+.page_home_admin{
+    flex: 1;
+    min-width: 0;
+}
+.page_main_home_admin{
+    height: 680px;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.page_main_home_admin1{
+    padding-left: 60px;
+}
+.page_main_home_admin1-1{
+    padding: 0%;
+    font-family: Inter;
+    font-size: 30px;
+    font-style: 300;
+    color: var(--dark_green);
+    max-width: 50px;
+}
