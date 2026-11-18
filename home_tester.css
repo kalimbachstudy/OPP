@@ -1,0 +1,244 @@
+* {
+    /* outline: 1px solid red; */
+    box-sizing: border-box;
+}
+:root{
+    --body: #F3EBD5;
+    --body2: #E8D1B2;
+    --brown: #996C3E;
+    --dark_brown: #9F6F3F;
+    --dark_green: #3F4B0A;
+}
+body{
+    background-color: var(--body);
+    width: 100%;
+    min-height: 100vh;
+}
+.body_home_admin{
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+    padding: 0%;
+    min-height: 100vh;
+}
+.sidebar_home_admin{
+    background-color: var(--body2);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+    width: 200px;
+    border-right: 1px solid var(--dark_brown);
+    padding-top: 25px;
+}
+.admin_sidebar_home, .group_sidebar_home, .notifications_sidebar_home_admin{
+    width: 120px;
+    height: 80px;
+    border-bottom: 1px solid var(--dark_brown);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.a1_profile{
+    font-size: 18px;
+    font-family: Inter;
+    color: var(--dark_green);
+    margin: 0%;
+    padding: 0%;
+}
+.user-cog, .users-round, .bell{
+    color: var(--dark_green);
+    height: 30px;
+    width: 30px;
+    margin: 0%;
+}
+.settings{
+    color: var(--dark_green);
+    height: 35px;
+    width: 35px;
+}
+.rotate-ccw-clock, .circle-chevron-down{
+    color: var(--dark_green);
+    height: 20px;
+    width: 20px;
+}
+.header_home_admin{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: right;
+    height: 60px;
+    padding-right: 40px;
+    padding-top: 10px;
+}
+.page_home_admin{
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.page_main_home_admin{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.page_main_home_admin1{
+    width: 100%;
+    padding-left: 150px;
+    display: flex;
+    flex-direction: row;
+    padding-top: 20px;
+    padding-bottom: 10px;
+}
+.page_main_home_admin1-1{
+    padding: 0%;
+    margin: 0;
+    font-family: Inter;
+    font-size: 30px;
+    font-style: 300;
+    color: var(--dark_green);
+    max-width: 50px;
+}
+.sort-group {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: right;
+    gap: 20px;
+}
+.sort-menu {
+    display: none;
+}
+
+.sort-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    color: var(--dark_green);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.sort-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    flex-direction: column;
+    min-width: 160px;
+    background-color: var(--body2);
+    border: 1px solid var(--dark_brown);
+    z-index: 10;
+}
+
+.sort-menu.active {
+    display: flex;
+}
+
+.sort-menu button {
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: var(--dark_green);
+    text-align: left;
+    cursor: pointer;
+}
+
+.sort-menu button:hover {
+    background-color: var(--body);
+}
+.sort, .sort2{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--dark_green);
+}
+.sort{
+    min-width: 200px;
+    margin-right: 40px;
+}
+.sort2{
+    min-width: 150px;
+    margin-right: 100px;
+}
+.divider {
+    width: 90%;
+    height: 2px;
+
+    background-color: var(--dark_brown);
+}
+.software-list {
+    width: 80%;
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    border: 2px solid var(--dark_green);
+}
+
+.software-heading {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 0.7fr;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 2px solid var(--dark_green);
+    color: var(--dark_green);
+    font-family: Inter;
+    font-size: 15px;
+    font-weight: 600;
+    background-color: var(--body2);
+    border-radius: 20px 20px 0 0px;
+}
+
+.software-row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 0.7fr;
+    align-items: center;
+    padding: 18px 20px;
+    color: var(--dark_green);
+    font-family: Inter;
+    font-size: 15px;
+}
+
+.software-heading p,
+.software-row p {
+    margin: 0;
+}
+
+.software-name {
+    font-weight: 600;
+}
+
+.software-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-button {
+    background: transparent;
+    border: none;
+    color: var(--dark_green);
+    cursor: pointer;
+    padding: 5px;
+}
+
+.edit-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sort, .sort2 {
+    position: relative;
+}
