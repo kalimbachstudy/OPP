@@ -3,7 +3,7 @@
     box-sizing: border-box;
 }
 :root{
-    --body: #E6DECA;
+    --body: #F3EBD5;
     --body2: #E8D1B2;
     --dark_brown: #9F6F3F;
     --dark_green: #3F4B0A;
@@ -38,11 +38,6 @@ body{
     align-items: center;
     gap: 10px;
 }
-.admin_sidebar_home{
-
-}
-.group_sidebar_home{}
-.notifications_sidebar_home_admin{}
 .a1_profile{
     font-size: 18px;
     font-family: Inter;

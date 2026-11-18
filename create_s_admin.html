@@ -1,0 +1,72 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Создание ПО</title>
+        <link rel="stylesheet" href="create_s_admin.css">
+    </head>
+    <body>
+        <header class="form-header">
+            <div class="logo"></div>
+            <div class="header-icons">
+                <i data-lucide="user-round"></i>
+                <i data-lucide="settings"></i>
+            </div>
+        </header>
+
+        <div class="form-navigation">
+            <a href="index.html" class="back-button">
+                <i data-lucide="arrow-left"></i>
+            </a>
+            <h1>ПО</h1>
+        </div>
+
+        <main>
+            <form class="form-card">
+                <div class="form-field name-field">
+                    <label for="software-name">Название:</label>
+                    <input type="text" id="software-name" name="name">
+                </div>
+
+                <div class="form-field description-field">
+                    <label for="description">Описание:</label>
+                    <textarea id="description" name="description" placeholder="тут пока ничего нет..."></textarea>
+                </div>
+
+                <div class="form-field owner-field">
+                    <label for="owner">Владелец продукта:</label>
+                    <textarea id="owner" name="owner" placeholder="никого..."></textarea>
+                </div>
+
+                <div class="form-field developers-field">
+                    <label for="developers">Добавить тестеров \ разработчиков</label>
+                    <div class="people-input">
+                        <button type="button" class="add-person" title="Добавить человека">
+                            <i data-lucide="user-round-plus"></i>
+                        </button>
+                        <textarea id="developers" name="developers" placeholder="никого..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-field link-field">
+                    <label for="repository">Ссылка на репозиторий:</label>
+                    <input type="url" id="repository" name="repository" placeholder="...">
+                </div>
+
+                <div class="form-field link-field">
+                    <label for="technical-task">Ссылка на ТЗ:</label>
+                    <input type="url" id="technical-task" name="technical-task" placeholder="...">
+                </div>
+            </form>
+
+            <div class="form-actions">
+                <button type="submit" form="create-form" class="action-button">Создать</button>
+            </div>
+        </main>
+
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
