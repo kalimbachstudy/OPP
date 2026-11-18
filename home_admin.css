@@ -5,18 +5,21 @@
 :root{
     --body: #F3EBD5;
     --body2: #E8D1B2;
+    --brown: #996C3E;
     --dark_brown: #9F6F3F;
     --dark_green: #3F4B0A;
 }
 body{
     background-color: var(--body);
     width: 100%;
+    min-height: 100vh;
 }
 .body_home_admin{
     display: flex;
     flex-direction: row;
     margin: 0;
     padding: 0%;
+    min-height: 100vh;
 }
 .sidebar_home_admin{
     background-color: var(--body2);
@@ -73,9 +76,11 @@ body{
 .page_home_admin{
     flex: 1;
     min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 .page_main_home_admin{
-    height: 680px;
     flex: 1;
     min-width: 0;
     display: flex;
@@ -234,7 +239,31 @@ body{
     height: 20px;
 }
 
-.sort,
-.sort2 {
+.sort, .sort2 {
     position: relative;
+}
+.footer{
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    align-items: end;
+    padding-right: 70px;
+    padding-bottom: 70px;
+    margin-top: 20px;
+
+}
+.btn-craete-sw{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    border-radius: 20px;
+    border: 2px solid var(--dark_green);
+    background-color: var(--brown);
+    color: var(--body2);
+    font-family: Inter;
+    font-size: 23px;
+    width: 200px;
+    height: 50px;
 }
