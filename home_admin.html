@@ -25,12 +25,83 @@
             <main class="page_main_home_admin">
                 <div class="page_main_home_admin1">
                     <p class="page_main_home_admin1-1">ПО</p>
-                    <button class="sort-button">
+                    <div class="sort">
                         <i data-lucide="rotate-ccw-clock" class="rotate-ccw-clock"></i>
-                    </button>
+                        <button class="sort-button">
+                            По обновлению
+                        </button>
+                        <div class="sort-menu">
+                            <button data-sort="new-first">Сначала новое</button>
+                            <button data-sort="old-first">Сначала старое</button>
+                        </div>                                                                                  
+                    </div>
+                    <div class="sort2">
+                        <i data-lucide="circle-chevron-down" class="circle-chevron-down"></i>
+                        <button class="sort-button">
+                            По статусу
+                        </button>
+                        <div class="sort-menu">
+                            <button data-sort="active">активно</button>
+                            <button data-sort="closed">закрыто</button>
+                            <button data-sort="tikets">есть активные тикеты</button>
+                        </div>                                                                                  
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="software-list">
+                    <div class="software-heading">
+                        <p>Название</p>
+                        <p>Последнее обновление</p>
+                        <p>Статус</p>
+                        <p>Действия</p>
+                    </div>
+
+                    <div class="software-row">
+                        <p class="software-name">Название программы 1</p>
+                        <p class="software-date">18.11.2026</p>
+                        <p class="software-status">Активно</p>
+                        <div class="software-actions">
+                            <button type="button" class="edit-button">
+                                <i data-lucide="pencil"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="software-row">
+                        <p class="software-name">Название программы 2</p>
+                        <p class="software-date">15.11.2026</p>
+                        <p class="software-status">Закрыто</p>
+                        <div class="software-actions">
+                            <button type="button" class="edit-button">
+                                <i data-lucide="pencil"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="software-row">
+                        <p class="software-name">Название программы 3</p>
+                        <p class="software-date">10.11.2026</p>
+                        <p class="software-status">Есть активные тикеты</p>
+                        <div class="software-actions">
+                            <button type="button" class="edit-button">
+                                <i data-lucide="pencil"></i>
+                            </button>
+                        </div>
+                    </div>
+
                 </div>
             </main>
         </div>
+        <script>
+            const sortButtons = document.querySelectorAll(".sort-button");
+
+            sortButtons.forEach(function(button) {
+                button.addEventListener("click", function() {
+                    const menu = button.parentElement.querySelector(".sort-menu");
+                    menu.classList.toggle("active");
+                });
+            });
+        </script>
         <script src="https://unpkg.com/lucide@latest"></script>
         <script>
             lucide.createIcons();
