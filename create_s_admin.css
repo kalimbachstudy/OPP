@@ -3,8 +3,9 @@
     box-sizing: border-box;
 }
 :root {
-    --body: #E6DECA;
+    --body: #F3EBD5;
     --body2: #E8D1B2;
+    --brown: #996C3E;
     --dark_brown: #9F6F3F;
     --dark_green: #3F4B0A;
     --field: #F1DFC5;
@@ -166,4 +167,19 @@ body {
     .form-actions {
         width: 94%;
     }
+}
+::-webkit-scrollbar {
+    width: 15px;
+}
+::-webkit-scrollbar-track {
+    background-color: var(--body2);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--dark_brown);
+    border-radius: 10px;
+    border: 2px solid var(--body2);
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--dark_green);
 }
