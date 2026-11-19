@@ -3,11 +3,15 @@
     box-sizing: border-box;
 }
 :root {
-    --body: #E6DECA;
+    --body: #F3EBD5;
     --body2: #E8D1B2;
     --dark_brown: #9F6F3F;
     --dark_green: #3F4B0A;
     --field: #F1DFC5;
+    --btn: #875B32;
+    --btn2: #B99A6D;
+    --btn3: #A98759;
+    --textarea: #C49A70;
 }
 body {
     margin: 0;
@@ -100,9 +104,8 @@ body {
 .form-field textarea:focus {
     box-shadow: 0 0 0 1px var(--dark_brown);
 }
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-    color: #C49A70;
+.form-field input::placeholder, .form-field textarea::placeholder {
+    color: var(--textarea);
 }
 .description-field textarea {
     min-height: 100px;
@@ -157,13 +160,13 @@ body {
     cursor: pointer;
 }
 .action-button:hover {
-    background-color: #875B32;
+    background-color: var(--btn);
 }
 .delete-button {
-    background-color: #B99A6D;
+    background-color: var(--btn2);
 }
 .delete-button:hover {
-    background-color: #A98759;
+    background-color: var(--btn3);
 }
 @media (max-width: 650px) {
     .form-card {
@@ -174,4 +177,19 @@ body {
         width: 94%;
         flex-wrap: wrap;
     }
+}
+::-webkit-scrollbar {
+    width: 15px;
+}
+::-webkit-scrollbar-track {
+    background-color: var(--body2);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--dark_brown);
+    border-radius: 10px;
+    border: 2px solid var(--body2);
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--dark_green);
 }
