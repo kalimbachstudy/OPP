@@ -1,0 +1,125 @@
+<html>
+    <head>
+        <title>Тикеты</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="tickets_list_admin.css">
+    </head>
+    <body class="tickets-page">
+
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-item">
+                    <i data-lucide="user-round"></i>
+                    <span>Профиль</span>
+                </a>
+
+                <a href="#" class="sidebar-item">
+                    <i data-lucide="users-round"></i>
+                    <span>Команда</span>
+                </a>
+
+                <a href="#" class="sidebar-item">
+                    <i data-lucide="bell"></i>
+                    <span>Уведомления</span>
+                </a>
+
+                <a href="home_admin.html" class="sidebar-item">
+                    <i data-lucide="monitor"></i>
+                    <span>ПО</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="tickets-main">
+
+            <header class="top-bar">
+                <a href="home_admin.html" class="back-link">
+                    <i data-lucide="arrow-left"></i>
+                    <span>К списку ПО</span>
+                </a>
+
+                <button type="button" class="settings-button" aria-label="Настройки">
+                    <i data-lucide="settings"></i>
+                </button>
+            </header>
+
+            <section class="tickets-section">
+
+                <div class="section-header">
+                    <h1>Тикеты</h1>
+
+                    <div class="sort-group">
+                        <div class="sort">
+                            <i data-lucide="rotate-ccw-clock" class="rotate-ccw-clock"></i>
+                            <button class="sort-button">
+                                По обновлению
+                            </button>
+                            <div class="sort-menu">
+                                <button data-sort="new-first">Сначала новое</button>
+                                <button data-sort="old-first">Сначала старое</button>
+                            </div>                                                                                  
+                        </div>
+                        <div class="sort2">
+                            <i data-lucide="circle-chevron-down" class="circle-chevron-down"></i>
+                            <button class="sort-button">
+                                По статусу
+                            </button>
+                            <div class="sort-menu">
+                                <button data-sort="active">активно</button>
+                                <button data-sort="closed">закрыто</button>
+                                <button data-sort="tikets">есть активные тикеты</button>
+                            </div>                                                                                  
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tickets-list">
+
+                    <button type="button" class="ticket-row">
+                        <span class="ticket-name">Тикет № 1</span>
+                        <span class="ticket-status">Активен</span>
+                        <span class="ticket-arrow">---&gt;</span>
+                    </button>
+
+                    <button type="button" class="ticket-row">
+                        <span class="ticket-name">Тикет № 2</span>
+                        <span class="ticket-status">Активен</span>
+                        <span class="ticket-arrow">---&gt;</span>
+                    </button>
+
+                    <button type="button" class="ticket-row">
+                        <span class="ticket-name">Тикет № 3</span>
+                        <span class="ticket-status">На рассмотрении</span>
+                        <span class="ticket-arrow">---&gt;</span>
+                    </button>
+
+                    <button type="button" class="ticket-row">
+                        <span class="ticket-name">Тикет № 4</span>
+                        <span class="ticket-status">Закрыт</span>
+                        <span class="ticket-arrow">---&gt;</span>
+                    </button>
+
+                </div>
+
+                <div class="empty-state" hidden>
+                    Список пуст
+                </div>
+
+            </section>
+
+            <footer class="tickets-footer">
+                <a href="#" class="create-ticket-button">
+                    <i data-lucide="plus"></i>
+                    <span>Завести тикет</span>
+                </a>
+            </footer>
+
+        </main>
+
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script>
+            lucide.createIcons();
+        </script>
+
+    </body>
+</html>

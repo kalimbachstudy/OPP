@@ -163,15 +163,6 @@ body {
 .action-button:hover {
     background-color: #875B32;
 }
-@media (max-width: 650px) {
-    .form-card {
-        width: 94%;
-        padding: 20px;
-    }
-    .form-actions {
-        width: 94%;
-    }
-}
 ::-webkit-scrollbar {
     width: 15px;
 }

@@ -178,37 +178,93 @@ body{
 
     background-color: var(--dark_brown);
 }
+
 .software-list {
     width: 80%;
-    margin-top: 50px;
+    margin-top: 35px;
     display: flex;
     flex-direction: column;
-    border-radius: 20px;
-    border: 2px solid var(--dark_green);
+    gap: 18px;
 }
 
 .software-heading {
+    width: 100%;
+    padding: 0 20px 12px;
     display: grid;
     grid-template-columns: 2fr 1.5fr 1.5fr 0.7fr;
     align-items: center;
-    padding: 15px 20px;
-    border-bottom: 2px solid var(--dark_green);
-    color: var(--dark_green);
-    font-family: Inter;
-    font-size: 15px;
+    gap: 20px;
+    border-bottom: 1px solid #77705D;
+}
+
+.software-heading p {
+    margin: 0;
+    color: #3F4B0A;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
     font-weight: 600;
-    background-color: var(--body2);
-    border-radius: 20px 20px 0 0px;
 }
 
 .software-row {
+    width: 100%;
+    min-height: 55px;
+    padding: 8px 20px;
     display: grid;
     grid-template-columns: 2fr 1.5fr 1.5fr 0.7fr;
     align-items: center;
-    padding: 18px 20px;
-    color: var(--dark_green);
-    font-family: Inter;
-    font-size: 15px;
+    gap: 20px;
+    border: 1px solid #A4AF70;
+    border-radius: 16px;
+    background: #E6DEC8;
+    color: #3F4B0A;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+.software-row p {
+    margin: 0;
+}
+
+.software-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.software-date {
+    font-size: 13px;
+}
+
+.software-status {
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.software-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-button {
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #3F4B0A;
+    cursor: pointer;
+}
+
+.edit-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.software-row:hover {
+    background: #E1D7BD;
 }
 
 .software-heading p,
