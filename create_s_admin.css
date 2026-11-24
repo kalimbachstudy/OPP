@@ -130,6 +130,10 @@ body {
     background: transparent;
     color: var(--dark_green);
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 .add-person svg {
     width: 25px;

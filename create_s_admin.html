@@ -4,6 +4,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Создание ПО</title>
         <link rel="stylesheet" href="create_s_admin.css">
+        <link rel="stylesheet" href="find_person_modal.css">
     </head>
     <body>
         <header class="form-header">
@@ -40,7 +41,7 @@
                 <div class="form-field developers-field">
                     <label for="developers">Добавить тестеров \ разработчиков</label>
                     <div class="people-input">
-                        <button type="button" class="add-person" title="Добавить человека">
+                        <button type="button" class="add-person"  id="open-employee-modal" title="Добавить человека">
                             <i data-lucide="user-round-plus"></i>
                         </button>
                         <textarea id="developers" name="developers" placeholder="никого..."></textarea>
@@ -63,9 +64,13 @@
             </div>
         </main>
 
+        <div id="modal-container"></div>
+
         <script src="https://unpkg.com/lucide@latest"></script>
         <script>
             lucide.createIcons();
         </script>
+
+        <script src="find_person_modal.js"></script>
     </body>
 </html>
