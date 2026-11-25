@@ -3,7 +3,7 @@ const modalContainer = document.querySelector("#modal-container");
 const openButton = document.querySelector("#open-employee-modal");
 
 
-fetch("find_person_modal.html")
+fetch("../find_person/find_person_modal.html")
     .then(response => {
         if (!response.ok) {
             throw new Error("HTML модалки не найден");

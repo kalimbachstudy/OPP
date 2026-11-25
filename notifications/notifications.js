@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     if (!trigger) return;
 
     try {
-        const response = await fetch("notifications/notifications.html");
+        const response = await fetch("../notifications/notifications.html");
 
         if (!response.ok) {
             throw new Error("Не удалось загрузить notifications.html: " + response.status);
