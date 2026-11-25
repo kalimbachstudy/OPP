@@ -2,6 +2,7 @@
 <html>
     <head>
         <link rel="stylesheet" href="home_admin.css">
+        <link rel="stylesheet" href="notifications/notifications.css">
     </head>
     <body class="body_home_admin">
         <div class="sidebar_home_admin">
@@ -13,7 +14,7 @@
                 <i data-lucide="users-round" class="users-round"></i>
                 <p class="a1_profile">Команда</p>
             </div>
-            <div class="notifications_sidebar_home_admin">
+            <div class="notifications_sidebar_home_admin" id="notification-trigger">
                 <i data-lucide="bell" class="bell"></i>
                 <p class="a1_profile">Уведомления</p>
             </div>
@@ -71,6 +72,7 @@
             });
         </script>
         <script src="https://unpkg.com/lucide@latest"></script>
+        <script src="notifications/notifications.js"></script>
         <script>
             lucide.createIcons();
         </script>

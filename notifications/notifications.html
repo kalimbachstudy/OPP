@@ -1,0 +1,58 @@
+<!-- будет привязка к бд, пока заглушка -->
+<div class="notification-panel" id="notification-panel">
+    <div class="notification-header">
+        <div class="notification-title">
+            <h2>Уведомления</h2>
+            <span class="notification-total">3 новых</span>
+        </div>
+        <button class="mark-all-read" id="mark-all-read">
+            Отметить все прочитанными
+        </button>
+        <button class="delete-selected" id="delete-selected" disabled>
+            <i data-lucide="trash-2"></i>
+            Удалить выбранные
+        </button>
+    </div>
+    <div class="notification-list" id="notification-list">
+        <div class="notification-item unread" data-id="1">
+            <input type="checkbox" class="notification-checkbox">
+            <div class="notification-content">
+                <a href="ticket_admin.html?id=24" class="notification-link">
+                    <div class="notification-item-header">
+                        <strong>Добавлено решение</strong>
+                        <span class="unread-dot"></span>
+                    </div>
+                    <p>В тикет N_24 добавлено решение проблемы с авторизацией</p>
+                    <span class="notification-date">15.24</span>
+                </a>
+                <button class="mark-read">Отметить прочитанным</button>
+            </div>
+        </div>
+        <div class="notification-item unread" data-id="2">
+            <input type="checkbox" class="notification-checkbox">
+            <div class="notification-content">
+                <a href="ticket_admin.html?id=18" class="notification-link">
+                    <div class="notification-item-header">
+                        <strong>Новый комментарий</strong>
+                        <span class="unread-dot"></span>
+                    </div>
+                    <p>Полина Г. оставила комментарий к тикету N_18</p>
+                    <span class="notification-date">14.15</span>
+                </a>
+                <button class="mark-read">Отметить прочитанным</button>
+            </div>
+        </div>
+        <div class="notification-item" data-id="3">
+            <input type="checkbox" class="notification-checkbox">
+            <div class="notification-content">
+                <a href="ticket_admin.html?id=12" class="notification-link">
+                    <div class="notification-item-header">
+                        <strong>Тикет закрыт</strong>
+                    </div>
+                    <p>Тикет N_12 был закрыт.</p>
+                    <span class="notification-date">16.42, 24.11.26</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

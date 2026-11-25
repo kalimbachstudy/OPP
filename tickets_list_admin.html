@@ -3,6 +3,7 @@
         <title>Тикеты</title>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="tickets_list_admin.css">
+        <link rel="stylesheet" href="notifications/notifications.css">
     </head>
     <body class="tickets-page">
 
@@ -17,12 +18,10 @@
                     <i data-lucide="users-round"></i>
                     <span>Команда</span>
                 </a>
-
-                <a href="#" class="sidebar-item">
+                <div class="sidebar-item notifications_sidebar_home_admin" id="notification-trigger">
                     <i data-lucide="bell"></i>
                     <span>Уведомления</span>
-                </a>
-
+                </div>
                 <a href="home_admin.html" class="sidebar-item">
                     <i data-lucide="monitor"></i>
                     <span>ПО</span>
@@ -117,9 +116,10 @@
         </main>
 
         <script src="https://unpkg.com/lucide@latest"></script>
+        <script src="notifications/notifications.js"></script>
         <script>
             lucide.createIcons();
         </script>
-
+        <script src="tickets_list_admin.js"></script>
     </body>
 </html>

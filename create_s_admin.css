@@ -9,6 +9,7 @@
     --dark_brown: #9F6F3F;
     --dark_green: #3F4B0A;
     --field: #F1DFC5;
+    --text-area: #C49A70;
 }
 body {
     margin: 0;
@@ -103,7 +104,7 @@ body {
 }
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-    color: #C49A70;
+    color: var(--text-area);
 }
 .description-field textarea {
     min-height: 100px;
@@ -161,7 +162,7 @@ body {
     cursor: pointer;
 }
 .action-button:hover {
-    background-color: #875B32;
+    background-color: var(--dark_brown);
 }
 ::-webkit-scrollbar {
     width: 15px;

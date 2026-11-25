@@ -2,8 +2,6 @@
 const modalContainer = document.querySelector("#modal-container");
 const openButton = document.querySelector("#open-employee-modal");
 
-console.log("Кнопка:", openButton);
-console.log("Контейнер:", modalContainer);
 
 fetch("find_person_modal.html")
     .then(response => {
@@ -17,7 +15,6 @@ fetch("find_person_modal.html")
 
         const modal = document.querySelector("#employee-modal");
 
-        console.log("Модальное окно:", modal);
 
         lucide.createIcons();
 

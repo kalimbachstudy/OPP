@@ -1,0 +1,192 @@
+:root{
+    --body: #F3EBD5;
+    --body2: #E6DEC8;
+    --body3: #E8D1B2;
+    --bg: #9F6F3F;
+    --brown: #996C3E;
+    --red-brown: #9A4638;
+    --green: #A4AF70;
+    --green2: #849244;
+    --dark-green: #3F4B0A;
+    --border: #B47E48;
+}
+.notifications_sidebar_home_admin {
+    position: relative;
+    cursor: pointer;
+}
+.notification-count {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    background: var(--bg);
+    color: var(--body);
+    font-size: 10px;
+}
+.notification-panel {
+    position: fixed;
+    top: 100px;
+    left: 145px;
+    z-index: 10000;
+    width: 360px;
+    max-height: 480px;
+    display: none;
+    flex-direction: column;
+    background: var(--body);
+    border: 1px solid var(--green);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+}
+.notification-panel.active {
+    display: flex;
+}
+.notification-header {
+    padding: 18px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+.notification-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.notification-title h2 {
+    margin: 0;
+    color: var(--dark-green);
+    font-size: 19px;
+    font-weight: 600;
+}
+.notification-total {
+    color: var(--brown);
+    font-size: 12px;
+}
+.mark-all-read, .delete-selected {
+    width: 100%;
+    margin-top: 12px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    background: transparent;
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+.delete-selected {
+    color: var(--red-brown);
+}
+.delete-selected:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+.delete-selected svg {
+    width: 15px;
+    height: 15px;
+}
+.mark-all-read:hover, .delete-selected:not(:disabled):hover {
+    text-decoration: underline;
+}
+.notification-list {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    min-height: 0;
+}
+.notification-item {
+    padding: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 1px solid var(--green);
+    border-radius: 13px;
+    background: var(--body2);
+}
+.notification-item.unread {
+    background: var(--body3);
+}
+.notification-checkbox {
+    width: 16px;
+    height: 16px;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--green2);
+    cursor: pointer;
+}
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+.notification-link {
+    color: var(--dark-green);
+    text-decoration: none;
+}
+.notification-link:hover strong {
+    text-decoration: underline;
+}
+.notification-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.notification-item-header strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+.notification-item p {
+    margin: 8px 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.notification-date {
+    color: var(--brown);
+    font-size: 11px;
+}
+.unread-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--green2);
+}
+.mark-read {
+    margin-top: 10px;
+    padding: 0;
+    display: block;
+    border: none;
+    background: transparent;
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+.mark-read:hover {
+    text-decoration: underline;
+}
+.notification-item:not(.unread) .unread-dot, .notification-item:not(.unread) .mark-read {
+    display: none;
+}
+.notification-list::-webkit-scrollbar {
+    width: 7px;
+}
+.notification-list::-webkit-scrollbar-track {
+    background: var(--body3);
+    border-radius: 10px;
+}
+.notification-list::-webkit-scrollbar-thumb {
+    background: var(--green2);
+    border-radius: 10px;
+}
