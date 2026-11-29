@@ -1,0 +1,270 @@
+
+* {
+    box-sizing: border-box;
+}
+:root {
+    --body: #F3EBD5;
+    --body2: #E5CBA9;
+    --body3: #ECD5B6;
+    --brown: #996C3E;
+    --brown2: #B47E48;
+    --dark_brown: #9F6F3F;
+    --dark_green: #3F4B0A;
+    --field: #F2DDC1;
+    --placeholder: #C29568;
+    --dark: #20200F;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--body);
+    font-family: Inter, sans-serif;
+    color: var(--dark_green);
+}
+.form-header {
+    height: 60px;
+    padding: 0 35px;
+    background-color: var(--body2);
+    border-bottom: 2px solid var(--dark_brown);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo {
+    width: 45px;
+    height: 23px;
+    background-color: var(--dark_brown);
+    border-radius: 50%;
+}
+.header-icons button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--dark_green);
+    cursor: pointer;
+}
+.header-icons svg {
+    width: 28px;
+    height: 28px;
+}
+.form-navigation {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.form-navigation h1 {
+    margin: 0;
+    color: var(--brown2);
+    font-size: 32px;
+    font-weight: 700;
+}
+.back-button {
+    position: absolute;
+    left: 35px;
+    color: var(--dark_brown);
+}
+.back-button svg {
+    width: 28px;
+    height: 28px;
+}
+.ticket-form {
+    width: min(90%, 1300px);
+    margin: 10px auto 0;
+    padding: 35px 45px;
+    background-color: var(--body2);
+    border: 2px solid var(--brown);
+    border-radius: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.form-field {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+    gap: 25px;
+}
+.form-field label {
+    padding-top: 12px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--dark);
+}
+.form-field input,.form-field textarea,.form-field select {
+    width: 100%;
+    border: none;
+    border-bottom: 3px solid var(--brown2);
+    border-radius: 15px;
+    padding: 14px 18px;
+    background-color: var(--field);
+    color: var(--dark_green);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+.form-field input,.form-field select {
+    min-height: 53px;
+}
+.form-field textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus {
+    box-shadow: 0 0 0 1px var(--dark_brown);
+}
+.form-field input::placeholder,.form-field textarea::placeholder {
+    color: var(--placeholder);
+}
+.description-field textarea {
+    min-height: 230px;
+}
+.steps-field textarea {
+    min-height: 200px;
+}
+.priority-field select {
+    max-width: 250px;
+    cursor: pointer;
+}
+.attachments-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.attachments-list {
+    min-height: 190px;
+    padding: 20px;
+    background-color: var(--body3);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.attachments-empty {
+    color: var(--placeholder);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 17px;
+}
+.attachment-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.attachment-button {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--dark_green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.attachment-button svg {
+    width: 30px;
+    height: 30px;
+}
+.attachment-link {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+}
+.attachment-link input {
+    flex: 1;
+    min-width: 0;
+    min-height: 45px;
+    border: none;
+    border-bottom: 2px solid var(--brown);
+    border-radius: 12px;
+    padding: 10px 15px;
+    background-color: var(--field);
+    outline: none;
+}
+.attachment-link button {
+    width: 45px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--brown);
+    color: var(--field);
+    cursor: pointer;
+}
+.attachment-link button svg {
+    width: 21px;
+    height: 21px;
+}
+.attachment-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: var(--field);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+.remove-attachment {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: var(--dark_green);
+    cursor: pointer;
+}
+.remove-attachment svg {
+    width: 18px;
+    height: 18px;
+}
+.form-actions {
+    width: min(90%, 1300px);
+    margin: 35px auto 45px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+.action-button {
+    min-width: 190px;
+    min-height: 55px;
+    padding: 12px 22px;
+    border: 2px solid var(--dark_green);
+    border-radius: 18px;
+    background-color: var(--brown);
+    color: var(--body);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.action-button:hover {
+    background-color: var(--dark_brown);
+}
+.cancel-button {
+    background-color: transparent;
+    color: var(--dark_green);
+}
+.cancel-button:hover {
+    background-color: var(--field);
+}
+::-webkit-scrollbar {
+    width: 15px;
+}
+::-webkit-scrollbar-track {
+    background-color: var(--body2);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--dark_brown);
+    border-radius: 10px;
+    border: 2px solid var(--body2);
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--dark_green);
+}

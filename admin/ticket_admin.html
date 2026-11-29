@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание тикета</title>
+    <link rel="stylesheet" href="create_t_admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="form-header">
+        <a href="home_admin.html" class="logo"></a>
+        <div class="header-icons">
+            <button type="button" aria-label="Настройки">
+                <i data-lucide="settings"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="form-navigation">
+        <a href="tickets_list_admin.html" class="back-button" aria-label="Назад">
+            <i data-lucide="arrow-left"></i>
+        </a>
+        <h1>Тикет</h1>
+    </div>
+
+    <main>
+        <form class="ticket-form" id="create-ticket-form">
+            <div class="form-field name-field">
+                <div>Название:</div>
+                <div></div> 
+            </div>
+            <div class="form-field description-field">
+                <label for="ticket-description">Описание:</label>
+                <textarea
+                    id="ticket-description"
+                    name="description"
+                    placeholder="Опишите проблему..."
+                    required
+                ></textarea>
+            </div>
+            <div class="form-field steps-field">
+                <label for="ticket-steps">Шаги воспроизведения:</label>
+                <textarea
+                    id="ticket-steps"
+                    name="steps"
+                    placeholder="Опишите последовательность действий..."
+                ></textarea>
+            </div>
+            <div class="form-field priority-field">
+                <label for="ticket-priority">Приоритет:</label>
+                <select id="ticket-priority" name="priority" required>
+                    <option value="" disabled selected>Выберите приоритет</option>
+                    <option value="low">Низкий</option>
+                    <option value="medium">Средний</option>
+                    <option value="high">Высокий</option>
+                    <option value="critical">Критический</option>
+                </select>
+            </div>
+            <div class="form-field attachments-field">
+                <label>Прикреплённые файлы/ссылки:</label>
+                <div class="attachments-content">
+                    <div class="attachments-list" id="attachments-list">
+                        <span class="attachments-empty">Нет прикреплённых файлов</span>
+                    </div>
+                    <div class="attachment-actions">
+                        <input
+                            type="file"
+                            id="ticket-files"
+                            name="files"
+                            multiple
+                            hidden
+                        >
+                        <textarea
+                            id="ticket-links"
+                            name="links"
+                            placeholder="Добавить ссылку..."
+                        ></textarea>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="form-actions">
+            <button type="submit" form="create-ticket-form" class="action-button">
+                Создать тикет
+            </button>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="create_t_admin.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
+    
     const sortGroups = document.querySelectorAll(".sort, .sort2");
     sortGroups.forEach(function(group) {
         const button = group.querySelector(".sort-button");
@@ -14,6 +15,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 menu.classList.add("active");
             }
         });
+        
         menu.addEventListener("click", function(event) {
             const option = event.target.closest("[data-sort]");
             if (!option) return;
@@ -25,6 +27,7 @@ document.addEventListener("DOMContentLoaded", function() {
             menu.classList.remove("active");
         });
     });
+    
     document.addEventListener("click", function(event) {
         if (!event.target.closest(".sort, .sort2")) {
             document.querySelectorAll(".sort-menu").forEach(function(menu) {
