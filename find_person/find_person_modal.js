@@ -1,8 +1,5 @@
-
 const modalContainer = document.querySelector("#modal-container");
 const openButton = document.querySelector("#open-employee-modal");
-
-
 fetch("../find_person/find_person_modal.html")
     .then(response => {
         if (!response.ok) {
@@ -12,28 +9,21 @@ fetch("../find_person/find_person_modal.html")
     })
     .then(html => {
         modalContainer.innerHTML = html;
-
         const modal = document.querySelector("#employee-modal");
-
-
         lucide.createIcons();
-
         if (!openButton || !modal) {
             console.error("Не найдена кнопка или модальное окно");
             return;
         }
-
         openButton.addEventListener("click", () => {
             modal.classList.add("active");
             console.log("Модалка открыта");
         });
-
         modal.addEventListener("click", event => {
             if (event.target === modal) {
                 modal.classList.remove("active");
             }
         });
-
         document.addEventListener("keydown", event => {
             if (event.key === "Escape") {
                 modal.classList.remove("active");

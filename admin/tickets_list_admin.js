@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
-    
-    const sortGroups = document.querySelectorAll(".sort, .sort2");
+        const sortGroups = document.querySelectorAll(".sort, .sort2");
     sortGroups.forEach(function(group) {
         const button = group.querySelector(".sort-button");
         const menu = group.querySelector(".sort-menu");

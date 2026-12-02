@@ -239,7 +239,7 @@ body {
 }
 
 .ticket-name {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: Inter;
     font-size: 19px;
 }
 
@@ -251,7 +251,7 @@ body {
 
 .ticket-arrow {
     color: var(--dark_green);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: Inter;
     font-size: 17px;
     font-weight: 600;
     text-align: right;
@@ -295,7 +295,7 @@ body {
     background: var(--dark_brown);
     color: var(--body);
     text-decoration: none;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: Inter;
     font-size: 13px;
 }
 

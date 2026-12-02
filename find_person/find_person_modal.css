@@ -57,7 +57,7 @@
     border-radius: 15px;
     outline: none;
     color: var(--dark_green);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: Inter;
     font-size: 17px;
     font-weight: 700;
 }
@@ -96,7 +96,7 @@
     background: var(--body2);
     border-radius: 15px;
     cursor: pointer;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: Inter;
     font-size: 15px;
     color: var(--dark_green);
 }
@@ -121,7 +121,7 @@
     border: 1px solid var(--dark_green);
     border-radius: 18px;
     color: var(--body);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: Inter;
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;

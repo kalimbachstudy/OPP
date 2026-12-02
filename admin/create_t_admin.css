@@ -88,7 +88,7 @@ body {
 }
 .form-field label {
     padding-top: 12px;
-    font-family: "JetBrains Mono", monospace;
+    font-family: Inter;
     font-size: 19px;
     font-weight: 400;
     color: var(--dark);
@@ -144,7 +144,7 @@ body {
 }
 .attachments-empty {
     color: var(--placeholder);
-    font-family: "JetBrains Mono", monospace;
+    font-family: Inter;
     font-size: 17px;
 }
 .attachment-actions {
@@ -233,7 +233,7 @@ body {
     border-radius: 18px;
     background-color: var(--brown);
     color: var(--body);
-    font-family: "JetBrains Mono", monospace;
+    font-family: Inter;
     font-size: 17px;
     font-weight: 700;
     text-align: center;

@@ -1,0 +1,47 @@
+<html>
+    <head>
+        <title>Сотрудники</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="employees.css">
+    </head>
+    <body class="employees-page">
+        <header class="top-bar">
+            <a href="../admin/home_admin.html" class="profile-logo"></a>
+            <!-- <button type="button" class="settings-button" aria-label="Настройки">
+                <i data-lucide="settings"></i>
+            </button> -->
+        </header>
+        <main class="employees-main">
+            <div class="page-header">
+                <a href="../admin/home_admin.html" class="back-link" aria-label="Назад">
+                    <i data-lucide="arrow-left"></i>
+                </a>
+                <h1>Сотрудники</h1>
+            </div>
+            <section class="employees-window">
+                <div class="employees-header">
+                    <h2>Поиск людей</h2>
+                    <a href="#" class="create-employee-button">
+                        <i data-lucide="user-round-plus"></i>
+                        Создать профиль
+                    </a>
+                </div>
+                <div class="employee-search">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input
+                        type="text"
+                        id="employee-search"
+                        placeholder="Введите имя или должность"
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="employee-list" id="employee-list"></div>
+                <div class="empty-state" id="empty-state" hidden>
+                    Сотрудники не найдены
+                </div>
+            </section>
+        </main>
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script src="employees.js"></script>
+    </body>
+</html>

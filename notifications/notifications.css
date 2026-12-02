@@ -63,6 +63,7 @@
     color: var(--dark-green);
     font-size: 19px;
     font-weight: 600;
+    font-family: Inter;
 }
 .notification-total {
     color: var(--brown);

@@ -1,0 +1,59 @@
+<html>
+    <head>
+        <title>Профиль</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="profile.css">
+    </head>
+    <body class="profile-page">
+        <header class="top-bar">
+            <a href="home_admin.html" class="profile-logo"></a>
+            <!-- <button type="button" class="settings-button" aria-label="Настройки">
+                <i data-lucide="settings"></i>
+            </button> -->
+        </header>
+        <main class="profile-content">
+            <div class="page-header">
+                <button type="button" class="back-link" onclick="history.back()" aria-label="Назад">
+                    <i data-lucide="arrow-left"></i>
+                </button>
+                <h1>Профиль</h1>
+            </div>
+            <form class="profile-form" id="profile-form">
+                <div class="form-row">
+                    <label for="full-name">ФИО:</label>
+                    <input type="text" id="full-name" name="full-name">
+                </div>
+                <div class="form-row gender-row">
+                    <label>Пол:</label>
+                    <div class="gender-options">
+                        <label class="gender-option">
+                            <input type="radio" name="gender" value="male">
+                            Мужской
+                        </label>
+                        <label class="gender-option">
+                            <input type="radio" name="gender" value="female">
+                            Женский
+                        </label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label for="position">Должность:</label>
+                    <input type="text" id="position" name="position">
+                </div>
+                <div class="form-row">
+                    <label for="email">Почта:</label>
+                    <input type="email" id="email" name="email">
+                </div>
+            </form>
+            <div class="profile-actions">
+                <button type="submit" form="profile-form" class="create-button">
+                    Сохранить
+                </button>
+            </div>
+        </main>
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
