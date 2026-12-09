@@ -37,26 +37,6 @@ body {
     border-radius: 50%;
     background: var(--brown);
 }
-
-.settings-button {
-    width: 45px;
-    height: 45px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    background: transparent;
-    color: var(--dark-green);
-    cursor: pointer;
-}
-
-.settings-button svg {
-    width: 40px;
-    height: 40px;
-    stroke-width: 3;
-}
-
 .employees-main {
     width: 100%;
     padding: 15px 4.5% 60px;
@@ -85,6 +65,8 @@ body {
     align-items: center;
     color: var(--brown);
     text-decoration: none;
+    background: transparent;
+    border: none;
 }
 
 .back-link svg {

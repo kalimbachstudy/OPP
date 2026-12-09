@@ -1,0 +1,129 @@
+
+:root {
+    --body: #F3EBD5;
+    --body2: #E8D1B2;
+    --brown: #996C3E;
+    --dark_brown: #9F6F3F;
+    --dark_green: #3F4B0A;
+    --ligth-green: #3F4B0A99;
+    --green: #849244;
+    --field: #F1DFC5;
+    --text-area: #C49A70;
+}
+
+.revisions-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.revisions-overlay.active {
+    display: flex;
+}
+
+.revisions-dialog {
+    width: min(750px, 90%);
+    height: 550px;
+    max-height: calc(100% - 40px);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    background: var(--body);
+    border: 1px solid var(--brown);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.revisions-dialog h2 {
+    margin: 0 0 25px;
+    color: var(--dark_green);
+    font-family: Inter, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.revisions-list {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    background: var(--body2);
+    border: 1px solid var(--brown);
+    border-radius: 18px;
+}
+
+.revision-item {
+    min-height: 85px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    background: var(--field);
+    border: 1px solid rgba(153, 108, 62, 0.45);
+    border-radius: 15px;
+}
+
+.revision-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.revision-name {
+    color: var(--dark_green);
+    font-family: Inter, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.revision-name:hover {
+    color: var(--dark_brown);
+    text-decoration: underline;
+}
+
+.revision-date {
+    flex-shrink: 0;
+    color: var(--ligth-green);
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+}
+
+.revision-status {
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.revision-accepted {
+    color: var(--dark_green);
+}
+
+.revision-rejected {
+    color: #9B3D2D;
+}
+
+.revisions-list::-webkit-scrollbar {
+    width: 10px;
+}
+
+.revisions-list::-webkit-scrollbar-track {
+    background: var(--green);
+    border-radius: 20px;
+}
+
+.revisions-list::-webkit-scrollbar-thumb {
+    background: var(--dark_green);
+    border-radius: 20px;
+}

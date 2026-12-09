@@ -35,3 +35,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 });
+const createTicketButton = document.getElementById("create-ticket-button");
+if (hasRole("developer")) {
+    createTicketButton.style.display = "none";
+}

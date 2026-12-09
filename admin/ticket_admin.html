@@ -1,24 +1,17 @@
 <html>
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Создание тикета</title>
-        <link rel="stylesheet" href="create_t_admin.css">
+        <title>Страница тикета</title>
+        <link rel="stylesheet" href="ticket_admin.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     </head>
     <body>
         <header class="form-header">
             <a href="home_admin.html" class="logo"></a>
-            <!-- <div class="header-icons">
-                <button type="button" aria-label="Настройки">
-                    <i data-lucide="settings"></i>
-                </button>
-            </div> -->
         </header>
         <div class="form-navigation">
-            <a href="tickets_list_admin.html" class="back-button" aria-label="Назад">
+            <button type="button" class="back-button" onclick="history.back()" aria-label="Назад">
                 <i data-lucide="arrow-left"></i>
-            </a>
+            </button>
             <h1>Тикет</h1>
         </div>
         <main>
@@ -76,14 +69,29 @@
                         </div>
                     </div>
                 </div>
-            </form>
-            <div class="form-actions">
-                <button type="submit" form="create-ticket-form" class="action-button">
-                    Создать тикет
-                </button>
+            </form>      
+            <div class="ticket-footer" id="developer-footer">
+                <button class="ticket-action-button">Статусы исправлений</button>
+                <button class="ticket-action-button">Отправить на проверку</button>
+            </div>
+            <div class="ticket-footer" id="tester-footer">
+                <button class="ticket-action-button">Статусы изменений</button>
+                <button class="ticket-action-button">Сохранить изменения</button>
+                <button class="ticket-action-button primary">Закрыть тикет</button>
+            </div>
+            <div class="ticket-footer" id="admin-footer">
+                <button class="ticket-action-button">Статус изменений</button>
+                <button class="ticket-action-button">Назначить дедлайн</button>
+                <button class="ticket-action-button">Назначить ответственного</button>
+                <button class="ticket-action-button">Сохранить изменения</button>
+                <button class="ticket-action-button primary">Закрыть тикет</button>
             </div>
         </main>
         <script src="https://unpkg.com/lucide@latest"></script>
-        <script src="create_t_admin.js"></script>
+        <script>
+            lucide.createIcons();
+        </script>
+        <script src="../shared/auth.js"></script>
+        <script src="ticket.js"></script>
     </body>
 </html>

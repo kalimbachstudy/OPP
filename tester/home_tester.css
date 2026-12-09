@@ -54,11 +54,6 @@ body{
     width: 30px;
     margin: 0%;
 }
-.settings{
-    color: var(--dark_green);
-    height: 35px;
-    width: 35px;
-}
 .rotate-ccw-clock, .circle-chevron-down{
     color: var(--dark_green);
     height: 20px;

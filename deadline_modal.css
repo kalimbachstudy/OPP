@@ -1,0 +1,107 @@
+
+:root {
+    --body: #F3EBD5;
+    --body2: #E8D1B2;
+    --brown: #996C3E;
+    --dark_brown: #9F6F3F;
+    --dark_green: #3F4B0A;
+    --ligth-green: #3F4B0A99;
+    --green: #849244;
+    --field: #F1DFC5;
+    --text-area: #C49A70;
+}
+
+.deadline-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.deadline-overlay.active {
+    display: flex;
+}
+
+.deadline-dialog {
+    width: min(650px, 90%);
+    min-height: 230px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--body);
+    border: 1px solid var(--brown);
+    border-radius: 30px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.deadline-input-row {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.deadline-icon {
+    width: 35px;
+    height: 35px;
+    color: var(--dark_brown);
+}
+
+.deadline-label {
+    font-family: Inter, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark_green);
+}
+
+.deadline-input-row input {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    background: var(--field);
+    border: 1px solid var(--brown);
+    border-radius: 15px;
+    outline: none;
+    color: var(--dark_green);
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+}
+
+.deadline-input-row input:focus {
+    border: 2px solid var(--dark_green);
+}
+
+.deadline-footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.deadline-confirm {
+    min-width: 170px;
+    min-height: 45px;
+    padding: 10px 20px;
+    background: var(--brown);
+    border: 1px solid var(--dark_green);
+    border-radius: 18px;
+    color: var(--body);
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.deadline-confirm:hover {
+    background: var(--dark_brown);
+}
+
+.deadline-confirm:active {
+    transform: scale(0.98);
+}

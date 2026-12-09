@@ -62,3 +62,26 @@ document.addEventListener("DOMContentLoaded", function() {
     });
     lucide.createIcons();
 });
+const currentRole = sessionStorage.getItem("userRole");
+
+if (currentRole === "tester") {
+    document.getElementById("assign-responsible").hidden = true;
+    document.getElementById("assign-deadline").hidden = true;
+}
+const attachButton = document.getElementById("attach-file");
+const fileInput = document.getElementById("ticket-files");
+
+attachButton.addEventListener("click", function() {
+    fileInput.click();
+});
+let selectedResponsible = [];
+
+document.addEventListener("employeesSelected", function(event) {
+    if (event.detail.triggerId !== "assign-responsible") {
+        return;
+    }
+
+    selectedResponsible = event.detail.employees;
+
+    console.log("Выбранные ответственные:", selectedResponsible);
+});

@@ -1,0 +1,173 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    --body: #F3EBD5;
+    --body2: #E5CBA9;
+    --body3: #ECD5B6;
+    --brown: #996C3E;
+    --brown2: #B47E48;
+    --dark-brown: #9F6F3F;
+    --dark-green: #3F4B0A;
+    --field: #F2DDC1;
+    --placeholder: #C29568;
+    --dark: #20200F;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--body);
+    color: var(--dark-green);
+    font-family: Inter, sans-serif;
+}
+.software-edit-header {
+    height: 60px;
+    padding: 0 35px;
+    background: var(--body2);
+    border-bottom: 2px solid var(--dark-brown);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.software-edit-logo {
+    width: 45px;
+    height: 23px;
+    border-radius: 50%;
+    background: var(--dark-brown);
+}
+.software-edit-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.software-edit-header-actions button,
+.software-edit-back {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--dark-green);
+    cursor: pointer;
+}
+.software-edit-header-actions svg,
+.software-edit-back svg {
+    width: 27px;
+    height: 27px;
+}
+.software-edit-navigation {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.software-edit-navigation h1 {
+    margin: 0;
+    color: var(--brown2);
+    font-size: 27px;
+    font-weight: 700;
+}
+.software-edit-back {
+    position: absolute;
+    left: 35px;
+}
+.software-edit-main {
+    width: min(90%, 1300px);
+    margin: 10px auto 45px;
+}
+.software-edit-form {
+    padding: 35px 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    background: var(--body2);
+    border: 2px solid var(--brown);
+    border-radius: 35px;
+}
+.software-edit-field {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+    gap: 25px;
+}
+.software-edit-field > label {
+    padding-top: 12px;
+    color: var(--dark);
+    font-size: 17px;
+}
+.software-edit-field input,
+.software-edit-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 18px;
+    border: 0;
+    border-bottom: 3px solid var(--brown2);
+    border-radius: 15px;
+    outline: none;
+    background: var(--field);
+    color: var(--dark-green);
+    font: inherit;
+    font-size: 15px;
+}
+.software-edit-field input {
+    min-height: 48px;
+}
+.software-edit-field textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+.software-edit-description textarea {
+    min-height: 190px;
+}
+.software-edit-fix-description textarea {
+    min-height: 145px;
+}
+.software-edit-field input:focus,
+.software-edit-field textarea:focus {
+    box-shadow: 0 0 0 1px var(--dark-brown);
+}
+.software-edit-field input::placeholder,
+.software-edit-field textarea::placeholder {
+    color: var(--placeholder);
+}
+.software-edit-attachments-area {
+    position: relative;
+}
+.software-edit-file-list {
+    min-height: 115px;
+    padding: 15px 65px 15px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 15px;
+    background: var(--body3);
+}
+.software-edit-file-row {
+    color: #8A6B49;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+.software-edit-attach-button {
+    position: absolute;
+    top: 10px;
+    left: -55px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--dark-green);
+    cursor: pointer;
+}
+.software-edit-attach-button svg {
+    width: 25px;
+    height: 25px;
+}
+.software-edit-release input {
+    max-width: 180px;
+    min-height: 40px;
+    padding: 8px 15px;
+    border: 0;
+    border-radius: 12px;
+}

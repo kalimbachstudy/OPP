@@ -1,0 +1,66 @@
+:root {
+    --body: #F3EBD5;
+    --body2: #E8D1B2;
+    --brown: #996C3E;
+    --dark-brown: #9F6F3F;
+    --dark-green: #3F4B0A;
+    --field: #F1DFC5;
+    --border: #B47E48;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--body);
+    font-family: Inter, Arial, sans-serif;
+    color: var(--dark-green);
+}
+
+.role-container {
+    width: 420px;
+    max-width: calc(100% - 40px);
+    padding: 40px;
+    border-radius: 24px;
+    background: var(--body2);
+    text-align: center;
+}
+
+.role-container h1 {
+    margin: 0 0 12px;
+    font-size: 28px;
+}
+
+.role-description {
+    margin-bottom: 30px;
+    color: var(--brown);
+}
+
+.role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.role-button {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--field);
+    color: var(--dark-green);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.role-button:hover {
+    background: var(--dark-green);
+    color: var(--body);
+}

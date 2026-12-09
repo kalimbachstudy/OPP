@@ -10,7 +10,7 @@
                 <i data-lucide="user-cog" class="user-cog"></i>
                 <p class="a1_profile">Профиль</p>
             </a>
-            <a href="../employees/employees.html" class="group_sidebar_home">
+            <a href="../employees/employees.html" class="group_sidebar_home" data-open-employee-modal>
                 <i data-lucide="users-round" class="users-round"></i>
                 <p class="a1_profile">Команда</p>
             </a>
@@ -21,7 +21,6 @@
         </div>
         <div class="page_home_admin">
             <header class="header_home_admin">
-                <!-- <i data-lucide="settings" class="settings"></i> -->
             </header>
             <main class="page_main_home_admin">
                 <div class="page_main_home_admin1">
@@ -58,19 +57,11 @@
                 </div>
             </main>
             <div class="footer">
-                <a href="create_s_admin.html" class="btn-craete-sw">+ Создать ПО</a>
+                <a href="create_s_admin.html" class="btn-craete-sw" id="create-software-button">+ Создать ПО</a>
             </div>
         </div>
-        <script>
-            const sortButtons = document.querySelectorAll(".sort-button");
-
-            sortButtons.forEach(function(button) {
-                button.addEventListener("click", function() {
-                    const menu = button.parentElement.querySelector(".sort-menu");
-                    menu.classList.toggle("active");
-                });
-            });
-        </script>
+        <script src="../shared/auth.js"></script>
+        <script src="../home.js"></script>
         <script src="https://unpkg.com/lucide@latest"></script>
         <script src="../notifications/notifications.js"></script>
         <script>

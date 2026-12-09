@@ -101,23 +101,6 @@ body {
     stroke: var(--dark_brown);
 }
 
-.settings-button {
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    background: none;
-    color: var(--dark_green);
-    cursor: pointer;
-}
-
-.settings-button svg {
-    width: 40px;
-    height: 40px;
-    stroke-width: 3;
-}
-
 .tickets-section {
     flex: 1;
     display: flex;
@@ -232,6 +215,7 @@ body {
     color: var(--dark);
     text-align: left;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .ticket-row:hover {

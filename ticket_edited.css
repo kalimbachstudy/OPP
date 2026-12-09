@@ -1,0 +1,238 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    --body: #F3EBD5;
+    --body2: #E5CBA9;
+    --body3: #ECD5B6;
+    --brown: #996C3E;
+    --brown2: #B47E48;
+    --dark-brown: #9F6F3F;
+    --dark-green: #3F4B0A;
+    --field: #F2DDC1;
+    --placeholder: #C29568;
+    --dark: #20200F;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--body);
+    color: var(--dark-green);
+    font-family: Inter, sans-serif;
+}
+.ticket-header {
+    height: 60px;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--body2);
+    border-bottom: 2px solid var(--dark-brown);
+}
+.ticket-logo {
+    width: 45px;
+    height: 23px;
+    border-radius: 50%;
+    background: var(--dark-brown);
+}
+.ticket-header-actions {
+    display: flex;
+    gap: 18px;
+}
+.ticket-header-actions button,
+.ticket-back {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--dark-green);
+    cursor: pointer;
+}
+.ticket-header-actions svg,
+.ticket-back svg {
+    width: 27px;
+    height: 27px;
+}
+.ticket-navigation {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.ticket-navigation h1 {
+    margin: 0;
+    color: var(--brown2);
+    font-size: 27px;
+}
+.ticket-back {
+    position: absolute;
+    left: 35px;
+}
+.ticket-main {
+    width: min(90%, 1300px);
+    margin: 10px auto 45px;
+}
+.ticket-form {
+    padding: 30px 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: var(--body2);
+    border: 2px solid var(--brown);
+    border-radius: 35px;
+}
+.ticket-field {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+.ticket-field > label {
+    padding-top: 10px;
+    color: var(--dark);
+    font-size: 16px;
+    font-weight: 600;
+}
+.ticket-field input,
+.ticket-field textarea,
+.ticket-field select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 17px;
+    border: 0;
+    border-bottom: 3px solid var(--brown2);
+    border-radius: 14px;
+    outline: none;
+    background: var(--field);
+    color: var(--dark-green);
+    font: inherit;
+    font-size: 14px;
+}
+.ticket-field input,
+.ticket-field select {
+    min-height: 43px;
+}
+.ticket-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+.ticket-description-field textarea {
+    min-height: 130px;
+}
+.ticket-steps-field textarea {
+    min-height: 105px;
+}
+.ticket-field input:focus,
+.ticket-field textarea:focus,
+.ticket-field select:focus {
+    box-shadow: 0 0 0 1px var(--dark-brown);
+}
+.ticket-field textarea::placeholder {
+    color: var(--placeholder);
+}
+.ticket-attachments-area {
+    position: relative;
+}
+.ticket-attachments-list {
+    min-height: 105px;
+    padding: 18px 65px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 14px;
+    background: var(--body3);
+}
+.ticket-attachments-empty {
+    color: var(--placeholder);
+    font-size: 14px;
+}
+.ticket-attach-button {
+    position: absolute;
+    top: 10px;
+    left: -48px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--dark-green);
+    cursor: pointer;
+}
+.ticket-attach-button svg {
+    width: 24px;
+    height: 24px;
+}
+.ticket-priority-field select {
+    max-width: 190px;
+    cursor: pointer;
+}
+.ticket-actions {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.ticket-actions-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.ticket-actions-row:first-child {
+    width: 66%;
+    margin-left: auto;
+}
+.ticket-action-button {
+    min-height: 52px;
+    padding: 10px 18px;
+    border: 2px solid var(--dark-green);
+    border-radius: 16px;
+    background: var(--brown);
+    color: var(--body);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ticket-action-button:hover {
+    background: var(--dark-brown);
+}
+.ticket-close-button {
+    background: var(--brown);
+}
+.ticket-attachment-item {
+    min-height: 35px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-radius: 10px;
+    background: var(--field);
+    color: var(--dark-green);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.ticket-remove-attachment {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--dark-green);
+    cursor: pointer;
+}
+
+.ticket-remove-attachment svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ticket-remove-attachment:hover {
+    color: var(--brown);
+}
