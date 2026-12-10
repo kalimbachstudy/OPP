@@ -1,0 +1,64 @@
+<html>
+    <head>
+        <title>Правка</title>
+        <link rel="stylesheet" href="revision.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
+    </head>
+    <body>
+        <header class="revision-header">
+            <div class="revision-logo"></div>
+            <div class="revision-header-actions"></div>
+        </header>
+        <nav class="revision-navigation">
+            <button type="button" class="revision-back" onclick="history.back()" aria-label="Назад">
+                <i data-lucide="arrow-left"></i>
+            </button>
+            <h1>Правка N_x</h1>
+        </nav>
+        <main class="revision-main">
+            <form class="revision-form" id="revision-form">
+                <div class="revision-field revision-name-field">
+                    <label for="revision-title">Название:</label>
+                    <input type="text" id="revision-title" name="name" placeholder="Название">
+                </div>
+                <div class="revision-field revision-description-field">
+                    <label for="revision-description">Описание:</label>
+                    <textarea  id="revision-description" name="description" placeholder="Тут пока ничего нет..."></textarea>
+                </div>
+                <div class="revision-field revision-fix-description-field">
+                    <label for="revision-fix-description">Описание исправления:</label>
+                    <textarea
+                        id="revision-fix-description"
+                        name="fix_description"
+                        placeholder="Опишите исправление..."
+                    ></textarea>
+                </div>
+                <div class="revision-field revision-attachments-field">
+                    <label>Прикреплённые файлы:</label>
+                    <div class="revision-attachments-area">
+                        <div class="revision-attachments-list" id="revision-attachments-list">
+                            <div class="revision-attachment-item">Файл1.jpg</div>
+                            <div class="revision-attachment-item">Файл2.jpg</div>
+                            <div class="revision-attachment-item">Файл3.docx</div>
+                        </div>
+                        <button type="button" class="revision-attach-button" id="revision-attach-file" aria-label="Прикрепить файл">
+                            <i data-lucide="file-plus-2"></i>
+                        </button>
+                        <input type="file" id="revision-files" name="files" multiple hidden>
+                    </div>
+                </div>
+                <div class="revision-field revision-release-field">
+                    <label for="revision-release">Релиз:</label>
+                    <input type="text" id="revision-release" name="release" placeholder="111.11.1">
+                </div>
+            </form>
+            <div class="revision-actions">
+                <button type="button" class="revision-action-button revision-reject-button" id="revision-reject">Отклонить</button>
+                <button type="button" class="revision-action-button" id="revision-close-ticket">Закрыть тикет</button>
+            </div>
+        </main>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>

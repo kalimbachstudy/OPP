@@ -2,49 +2,30 @@
     <head>
         <title>Создание тикета</title>
         <link rel="stylesheet" href="create_t_admin.css">
+        <link rel="stylesheet" href="deadline_modal.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     </head>
     <body>
         <header class="form-header">
             <a href="tickets_list_admin.html" class="logo"></a>
         </header>
-
         <div class="form-navigation">
-            <a href="tickets_list_admin.html" class="back-button" aria-label="Назад">
-                <i data-lucide="arrow-left"></i>
-            </a>
+            <a href="tickets_list_admin.html" class="back-button" aria-label="Назад"><i data-lucide="arrow-left"></i></a>
             <h1>Тикет</h1>
         </div>
-
         <main>
             <form class="ticket-form" id="create-ticket-form">
                 <div class="form-field name-field">
                     <label for="ticket-name">Название:</label>
-                    <input
-                        type="text"
-                        id="ticket-name"
-                        name="name"
-                        placeholder="Введите название тикета"
-                        required
-                    >
+                    <input type="text" id="ticket-name" name="name" placeholder="Введите название тикета" required>
                 </div>
-
                 <div class="form-field description-field">
                     <label for="ticket-description">Описание:</label>
-                    <textarea
-                        id="ticket-description"
-                        name="description"
-                        placeholder="Опишите проблему..."
-                        required
-                    ></textarea>
+                    <textarea id="ticket-description" name="description" placeholder="Опишите проблему..." required></textarea>
                 </div>
                 <div class="form-field steps-field">
                     <label for="ticket-steps">Шаги воспроизведения:</label>
-                    <textarea
-                        id="ticket-steps"
-                        name="steps"
-                        placeholder="Опишите последовательность действий..."
-                    ></textarea>
+                    <textarea id="ticket-steps" name="steps" placeholder="Опишите последовательность действий..."></textarea>
                 </div>
                 <div class="form-field priority-field">
                     <label for="ticket-priority">Приоритет:</label>
@@ -63,37 +44,25 @@
                             <div class="attachments-list" id="attachments-list">
                                 <span class="attachments-empty">Нет прикреплённых файлов</span>
                             </div>
-                            <button type="button" class="attach-button" id="attach-file">
-                                <i data-lucide="paperclip"></i>
-                            </button>
+                            <button type="button" class="attach-button" id="attach-file"><i data-lucide="paperclip"></i></button>
                             <input type="file" id="ticket-files" multiple hidden>
                         </div>
-                        <div class="attachment-actions">
-                            <textarea
-                                id="ticket-links"
-                                name="links"
-                                placeholder="Добавить ссылку..."
-                            ></textarea>
-                        </div>
+                        <div class="attachment-actions"><textarea id="ticket-links" name="links" placeholder="Добавить ссылку..."></textarea></div>
                     </div>
                 </div>
             </form>
             <div class="form-actions">
-                <button type="button" class="action-button" id="assign-responsible" data-open-employee-modal>
-                    Назначить ответственного
-                </button>
-                <button type="button" class="action-button" id="assign-deadline">
-                    Назначить дедлайн
-                </button>
-                <button type="submit" form="create-ticket-form" class="action-button">
-                    Создать тикет
-                </button>
+                <button type="button" class="action-button" id="assign-responsible" data-open-employee-modal>Назначить ответственного</button>
+                <button type="button" class="action-button" id="assign-deadline" data-open-deadline-modal>Назначить дедлайн</button>
+                <button type="submit" form="create-ticket-form" class="action-button">Создать тикет</button>
             </div>
         </main>
+        <div id="deadline-modal-container"></div>
         <script src="https://unpkg.com/lucide@latest"></script>
-            <script>
-                lucide.createIcons();
-            </script>
+        <script>
+            lucide.createIcons();
+        </script>
         <script src="create_t_admin.js"></script>
+        <script src="deadline_modal.js"></script>
     </body>
 </html>

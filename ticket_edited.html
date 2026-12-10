@@ -4,18 +4,16 @@
         <link rel="stylesheet" href="ticket_edited.css">
         <link rel="stylesheet" href="../find_person/find_person_modal.css">
         <link rel="stylesheet" href="revisions_modal.css">
+        <link rel="stylesheet" href="deadline_modal.css">
         <script src="https://unpkg.com/lucide@latest"></script>
     </head>
     <body>
         <header class="ticket-header">
             <div class="ticket-logo"></div>
-            <div class="ticket-header-actions">
-            </div>
+            <div class="ticket-header-actions"></div>
         </header>
         <nav class="ticket-navigation">
-            <a href="tickets_list_admin.html" class="ticket-back" aria-label="Назад">
-                <i data-lucide="arrow-left"></i>
-            </a>
+            <button type="button" onclick="history.back()" class="ticket-back" aria-label="Назад"><i data-lucide="arrow-left"></i></button>
             <h1>Тикет</h1>
         </nav>
         <main class="ticket-main">
@@ -26,52 +24,25 @@
                 </div>
                 <div class="ticket-field ticket-description-field">
                     <label for="ticket-description">Описание:</label>
-                    <textarea
-                        id="ticket-description"
-                        name="description"
-                        placeholder="Тут пока ничего нет..."
-                    ></textarea>
+                    <textarea id="ticket-description" name="description" placeholder="Тут пока ничего нет..."></textarea>
                 </div>
                 <div class="ticket-field ticket-steps-field">
                     <label for="ticket-steps">Шаги воспроизведения:</label>
-                    <textarea
-                        id="ticket-steps"
-                        name="steps"
-                        placeholder="Тут пока ничего нет..."
-                    ></textarea>
+                    <textarea id="ticket-steps" name="steps" placeholder="Тут пока ничего нет..."></textarea>
                 </div>
                 <div class="ticket-field ticket-attachments-field">
                     <label>Прикреплённые файлы:</label>
                     <div class="ticket-attachments-area">
                         <div class="ticket-attachments-list" id="ticket-attachments-list">
-                            <span class="ticket-attachments-empty">
-                                Нет прикреплённых файлов
-                            </span>
+                            <span class="ticket-attachments-empty">Нет прикреплённых файлов</span>
                         </div>
-                        <button
-                            type="button"
-                            class="ticket-attach-button"
-                            id="ticket-attach-file"
-                            aria-label="Прикрепить файл"
-                        >
-                            <i data-lucide="file-plus-2"></i>
-                        </button>
-                        <input
-                            type="file"
-                            id="ticket-files"
-                            name="files"
-                            multiple
-                            hidden
-                        >
+                        <button type="button" class="ticket-attach-button" id="ticket-attach-file" aria-label="Прикрепить файл"><i data-lucide="file-plus-2"></i></button>
+                        <input type="file" id="ticket-files" name="files" multiple hidden>
                     </div>
                 </div>
                 <div class="ticket-field ticket-links-field">
                     <label for="ticket-links">Прикреплённые ссылки:</label>
-                    <textarea
-                        id="ticket-links"
-                        name="links"
-                        placeholder="Вставьте ссылки..."
-                    ></textarea>
+                    <textarea id="ticket-links" name="links" placeholder="Вставьте ссылки..."></textarea>
                 </div>
                 <div class="ticket-field ticket-priority-field">
                     <label for="ticket-priority">Приоритет:</label>
@@ -86,53 +57,22 @@
             </form>
             <div class="ticket-actions">
                 <div class="ticket-actions-row">
-                    <button
-                        type="button"
-                        class="ticket-action-button"
-                        id="ticket-fix-statuses"
-                    >
-                        Статусы исправлений
-                    </button>
-                    <button
-                        type="submit"
-                        class="ticket-action-button"
-                        id="ticket-save"
-                        form="ticket-form"
-                    >
-                        Сохранить изменения
-                    </button>
+                    <button type="button" class="ticket-action-button" id="ticket-fix-statuses">Статусы исправлений</button>
+                    <button type="submit" class="ticket-action-button" id="ticket-save" form="ticket-form">Сохранить изменения</button>
                 </div>
                 <div class="ticket-actions-row">
-                    <button
-                        type="button"
-                        class="ticket-action-button"
-                        id="assign-responsible"
-                        data-open-employee-modal
-                    >
-                        Назначить ответственного
-                    </button>
-                    <button
-                        type="button"
-                        class="ticket-action-button"
-                        id="assign-deadline"
-                        data-open-deadline-modal
-                    >
-                        Назначить дедлайн
-                    </button>
-                    <button
-                        type="button"
-                        class="ticket-action-button ticket-close-button"
-                        id="ticket-close"
-                    >
-                        Закрыть тикет
-                    </button>
+                    <button type="button" class="ticket-action-button" id="assign-responsible" data-open-employee-modal>Назначить ответственного</button>
+                    <button type="button" class="ticket-action-button" id="assign-deadline" data-open-deadline-modal>Назначить дедлайн</button>
+                    <button type="button" class="ticket-action-button ticket-close-button" id="ticket-close">Закрыть тикет</button>
                 </div>
             </div>
         </main>
         <div id="modal-container"></div>
         <div id="revisions-modal-container"></div>
+        <div id="deadline-modal-container"></div>
         <script src="../find_person/find_person_modal.js"></script>
         <script src="revisions_modal.js"></script>
+        <script src="deadline_modal.js"></script>
         <script>
             lucide.createIcons();
         </script>

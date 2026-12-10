@@ -1,24 +1,12 @@
-<html>
-    <head>
-        <title>Назначить дедлайн</title>
-        <link rel="stylesheet" href="deadline_modal.css">
-        <script src="https://unpkg.com/lucide@latest"></script>
-    </head>
-    <body>
-        <div class="deadline-overlay" id="deadline-modal">
-            <section class="deadline-dialog" role="dialog" aria-modal="true" aria-labelledby="deadline-title">
-                <div class="deadline-input-row">
-                    <i data-lucide="calendar-clock" class="deadline-icon"></i>
-                    <label class="deadline-label" id="deadline-title" for="ticket-deadline">Назначить дедлайн</label>
-                    <input type="datetime-local" id="ticket-deadline" name="deadline">
-                </div>
-                <div class="deadline-footer">
-                    <button type="button" class="deadline-confirm" id="confirm-deadline">Подтвердить</button>
-                </div>
-            </section>
+<div class="deadline-overlay" id="deadline-modal">
+    <section class="deadline-dialog" role="dialog" aria-modal="true" aria-labelledby="deadline-title">
+        <div class="deadline-input-row">
+            <i data-lucide="calendar-days" class="deadline-icon"></i>
+            <label class="deadline-label" id="deadline-title" for="ticket-deadline">Назначить дедлайн</label>
+            <input type="date" id="ticket-deadline" name="deadline">
         </div>
-        <script>
-            lucide.createIcons();
-        </script>
-    </body>
-</html>
+        <div class="deadline-footer">
+            <button type="button" class="deadline-confirm" id="confirm-deadline">Подтвердить</button>
+        </div>
+    </section>
+</div>

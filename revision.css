@@ -1,0 +1,217 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    --body: #F3EBD5;
+    --body2: #E5CBA9;
+    --body3: #ECD5B6;
+    --brown: #996C3E;
+    --brown2: #B47E48;
+    --dark-brown: #9F6F3F;
+    --dark-green: #3F4B0A;
+    --field: #F2DDC1;
+    --placeholder: #C29568;
+    --dark: #20200F;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--body);
+    color: var(--dark-green);
+    font-family: Inter, sans-serif;
+}
+.revision-header {
+    height: 60px;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--body2);
+    border-bottom: 2px solid var(--dark-brown);
+}
+.revision-logo {
+    width: 45px;
+    height: 23px;
+    border-radius: 50%;
+    background: var(--dark-brown);
+}
+.revision-header-actions {
+    display: flex;
+    gap: 18px;
+}
+.revision-header-actions button,
+.revision-back {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--dark-green);
+    cursor: pointer;
+}
+.revision-header-actions svg,
+.revision-back svg {
+    width: 27px;
+    height: 27px;
+}
+.revision-navigation {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.revision-navigation h1 {
+    margin: 0;
+    color: var(--brown2);
+    font-size: 27px;
+}
+.revision-back {
+    position: absolute;
+    left: 35px;
+}
+.revision-main {
+    width: min(90%, 1300px);
+    margin: 10px auto 45px;
+}
+.revision-form {
+    padding: 30px 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: var(--body2);
+    border: 2px solid var(--brown);
+    border-radius: 35px;
+}
+.revision-field {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+.revision-field > label {
+    padding-top: 10px;
+    color: var(--dark);
+    font-size: 16px;
+    font-weight: 600;
+}
+.revision-field input,
+.revision-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 17px;
+    border: 0;
+    border-bottom: 3px solid var(--brown2);
+    border-radius: 14px;
+    outline: none;
+    background: var(--field);
+    color: var(--dark-green);
+    font: inherit;
+    font-size: 14px;
+}
+.revision-field input {
+    min-height: 43px;
+}
+.revision-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+.revision-description-field textarea {
+    min-height: 130px;
+}
+.revision-fix-description-field textarea {
+    min-height: 105px;
+}
+.revision-field input:focus,
+.revision-field textarea:focus {
+    box-shadow: 0 0 0 1px var(--dark-brown);
+}
+.revision-field textarea::placeholder {
+    color: var(--placeholder);
+}
+.revision-attachments-area {
+    position: relative;
+}
+.revision-attachments-list {
+    min-height: 105px;
+    padding: 18px 65px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 14px;
+    background: var(--body3);
+}
+.revision-attachments-empty {
+    color: var(--placeholder);
+    font-size: 14px;
+}
+.revision-attach-button {
+    position: absolute;
+    top: 10px;
+    left: -48px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--dark-green);
+    cursor: pointer;
+}
+.revision-attach-button svg {
+    width: 24px;
+    height: 24px;
+}
+.revision-attachment-item {
+    min-height: 35px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-radius: 10px;
+    background: var(--field);
+    color: var(--dark-green);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+.revision-remove-attachment {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--dark-green);
+    cursor: pointer;
+}
+.revision-remove-attachment svg {
+    width: 18px;
+    height: 18px;
+}
+.revision-remove-attachment:hover {
+    color: var(--brown);
+}
+.revision-actions {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 18px;
+}
+.revision-action-button {
+    min-width: 190px;
+    min-height: 52px;
+    padding: 10px 24px;
+    border: 2px solid var(--dark-green);
+    border-radius: 16px;
+    background: var(--brown);
+    color: var(--body);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.revision-action-button:hover {
+    background: var(--dark-brown);
+}

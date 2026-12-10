@@ -105,3 +105,17 @@
 .deadline-confirm:active {
     transform: scale(0.98);
 }
+#ticket-deadline {
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 3px solid var(--brown2);
+    border-radius: 12px;
+    background: var(--field);
+    color: var(--dark-green);
+    font: inherit;
+    cursor: pointer;
+}
+#ticket-deadline:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px var(--dark-brown);
+}

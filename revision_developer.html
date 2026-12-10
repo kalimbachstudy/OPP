@@ -1,0 +1,56 @@
+<html>
+    <head>
+        <title>Новая правка</title>
+        <link rel="stylesheet" href="revision_developer.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
+    </head>
+    <body>
+        <header class="revision-header">
+            <div class="revision-logo"></div>
+            <div class="revision-header-actions"></div>
+        </header>
+        <nav class="revision-navigation">
+            <a href="home_coder.html" class="revision-back" aria-label="Назад"><i data-lucide="arrow-left"></i></a>
+            <h1>Заполнение правки</h1>
+        </nav>
+        <main class="revision-main">
+            <form class="revision-form" id="revision-form">
+                <div class="revision-field revision-name-field">
+                    <label for="revision-title">Название:</label>
+                    <input type="text" id="revision-title" name="name" placeholder="Название">
+                </div>
+                <div class="revision-field revision-description-field">
+                    <label for="revision-description">Описание:</label>
+                    <textarea id="revision-description" name="description" placeholder="Тут пока ничего нет..."></textarea>
+                </div>
+                <div class="revision-field revision-fix-description-field">
+                    <label for="revision-fix-description">Описание исправления:</label>
+                    <textarea id="revision-fix-description" name="fix_description" placeholder="Опишите выполненное исправление..."></textarea>
+                </div>
+                <div class="revision-field revision-attachments-field">
+                    <label>Прикреплённые файлы:</label>
+                    <div class="attachments-file-area">
+                        <div class="attachments-list" id="attachments-list">
+                            <span class="attachments-empty">Нет прикреплённых файлов</span>
+                        </div>
+                        <button type="button" class="attach-button" id="attach-file" aria-label="Прикрепить файл">
+                            <i data-lucide="paperclip"></i>
+                        </button>
+                        <input type="file" id="ticket-files" name="files" multiple hidden>
+                    </div>
+                </div>
+                <div class="revision-field revision-release-field">
+                    <label for="revision-release">Релиз:</label>
+                    <input type="text" id="revision-release" name="release" placeholder="111.11.1">
+                </div>
+                <div class="revision-actions">
+                    <button type="submit" class="revision-action-button" id="revision-submit">Отправить</button>
+                </div>
+            </form>
+        </main>
+        <script>
+            lucide.createIcons();
+        </script>
+        <script src="revision_developer.js"></script>
+    </body>
+</html>
