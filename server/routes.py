@@ -1,17 +1,35 @@
 from flask import Blueprint, jsonify, request, session
 from database import get_db
+import random
+import string
+
+def transliterate(text):
+    trans_dict = {
+        'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e',
+        'ж': 'zh', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm',
+        'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u',
+        'ф': 'f', 'х': 'kh', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'shch',
+        'ъ': '', 'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya'
+    }
+    return "".join(trans_dict.get(char.lower(), char) for char in text)
+
+def generate_password(length=8):
+    chars = string.ascii_letters + string.digits
+    return ''.join(random.choice(chars) for _ in range(length))
 
 api = Blueprint('api', __name__)
 
 def get_current_user_id():
     return session.get("user_id", 1)
 
+# вход
 @api.route("/auth/login", methods=["POST"])
 def login():
     data = request.json
     login_val = data.get("login")
     password_val = data.get("password")
 
+# подключение к бд
     conn = get_db()
     cur = conn.cursor()
     cur.execute("""
@@ -24,11 +42,13 @@ def login():
     user = cur.fetchone()
     cur.close(); conn.close()
 
+# документики предъявите
     if user:
         session["user_id"] = user["user_id"]
         return jsonify({"status": "ok", "role": user["role_name"]})
     return jsonify({"error": "Неверный логин или пароль"}), 401
 
+# по
 @api.route("/software", methods=["GET"])
 def get_all_software():
     conn = get_db()
@@ -290,3 +310,118 @@ def get_users():
         res.append({"user_id": u["user_id"], "full_name": fio, "role": u["role_name"]})
     cur.close(); conn.close()
     return jsonify(res)
+
+@api.route("/profile", methods=["GET"])
+def get_my_profile():
+    user_id = get_current_user_id()
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT u.user_id, u.user_name, u.user_surname, u.user_patronymic, u.sex, u.email, r.role_name 
+        FROM users u
+        LEFT JOIN user_role r ON u.role_id = r.role_id
+        WHERE u.user_id = %s
+    """, (user_id,))
+    user = cur.fetchone()
+    cur.close(); conn.close()
+    
+    if user:
+        return jsonify(user)
+    return jsonify({"error": "Пользователь не найден"}), 404
+
+# профили
+@api.route("/profile", methods=["PUT"])
+def update_my_profile():
+    user_id = get_current_user_id()
+    data = request.json
+    
+    full_name = data.get("full_name", "").strip()
+    sex = data.get("sex")
+    email = data.get("email", "")
+    
+    parts = full_name.split()
+    surname = parts[0] if len(parts) > 0 else ""
+    name = parts[1] if len(parts) > 1 else ""
+    patronymic = parts[2] if len(parts) > 2 else None
+    
+    sex_db = "мужской" if sex == "male" else ("женский" if sex == "female" else None)
+
+    conn = get_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            UPDATE users 
+            SET user_surname = %s, user_name = %s, user_patronymic = %s, sex = %s, email = %s
+            WHERE user_id = %s
+        """, (surname, name, patronymic, sex_db, email, user_id))
+        conn.commit()
+        return jsonify({"status": "ok"})
+    except Exception as e:
+        conn.rollback()
+        return jsonify({"error": str(e)}), 400
+    finally:
+        cur.close(); conn.close()
+
+@api.route("/users/<int:user_id>", methods=["GET"])
+def get_user_by_id(user_id):
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT u.user_id, u.user_name, u.user_surname, u.user_patronymic, u.sex, u.email, r.role_name 
+        FROM users u
+        LEFT JOIN user_role r ON u.role_id = r.role_id
+        WHERE u.user_id = %s
+    """, (user_id,))
+    user = cur.fetchone()
+    cur.close(); conn.close()
+    
+    if user:
+        return jsonify(user)
+    return jsonify({"error": "Пользователь не найден"}), 404
+
+@api.route("/users", methods=["POST"])
+def create_new_user():
+    data = request.json
+    name = data.get("name", "").strip()
+    surname = data.get("surname", "").strip()
+    patronymic = data.get("patronymic", "").strip()
+    role_id = data.get("role_id")
+    sex = data.get("sex")
+    email = data.get("email", "")
+
+    if not name or not surname or not role_id:
+        return jsonify({"error": "Заполните обязательные поля"}), 400
+
+    conn = get_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            INSERT INTO users (user_name, user_surname, user_patronymic, role_id, sex, email) 
+            VALUES (%s, %s, %s, %s, %s, %s) RETURNING user_id
+        """, (name, surname, patronymic, role_id, sex, email))
+        user_id = cur.fetchone()["user_id"]
+
+        login_base = f"{transliterate(surname)}_{transliterate(name)}"
+        login = f"{login_base}_{user_id}".lower().replace(" ", "")
+
+        password = generate_password(8)
+
+        cur.execute("""
+            INSERT INTO user_auth (user_id, user_login, user_password) 
+            VALUES (%s, %s, %s)
+        """, (user_id, login, password))
+
+        conn.commit()
+        
+        return jsonify({
+            "status": "ok", 
+            "user_id": user_id,
+            "login": login,
+            "password": password
+        }), 201
+
+    except Exception as e:
+        conn.rollback()
+        return jsonify({"error": str(e)}), 400
+    finally:
+        cur.close(); conn.close()
