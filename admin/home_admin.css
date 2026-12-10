@@ -177,6 +177,7 @@ body{
     background-color: var(--dark_brown);
 }
 
+
 .software-list {
     width: 80%;
     margin-top: 35px;
@@ -189,7 +190,7 @@ body{
     width: 100%;
     padding: 0 20px 12px;
     display: grid;
-    grid-template-columns: 2fr 1.5fr 1.5fr 0.7fr;
+    grid-template-columns: 1fr 60px;
     align-items: center;
     gap: 20px;
     border-bottom: 1px solid var(--grey);
@@ -208,7 +209,7 @@ body{
     min-height: 55px;
     padding: 8px 20px;
     display: grid;
-    grid-template-columns: 2fr 1.5fr 1.5fr 0.7fr;
+    grid-template-columns: 1fr 60px;
     align-items: center;
     gap: 20px;
     border: 1px solid var(--light-green);
@@ -226,18 +227,25 @@ body{
 .software-name {
     font-family: Inter;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-.software-date {
-    font-size: 13px;
+.software-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark_green);
+    text-decoration: none;
+    font-family: Inter;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-.software-status {
-    font-size: 13px;
-    text-decoration: underline;
-    text-underline-offset: 2px;
+.software-actions:hover {
+    color: var(--brown);
 }
+
 
 .software-actions {
     display: flex;
@@ -245,21 +253,6 @@ body{
     justify-content: center;
 }
 
-.edit-button {
-    padding: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    background: transparent;
-    color: var(--dark_green);
-    cursor: pointer;
-}
-
-.edit-button svg {
-    width: 20px;
-    height: 20px;
-}
 
 .software-row:hover {
     background: var(--body);
