@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
     lucide.createIcons();
 });
-const currentRole = sessionStorage.getItem("userRole");
+const currentRole = localStorage.getItem("userRole");
 
 if (currentRole === "tester") {
     document.getElementById("assign-responsible").hidden = true;

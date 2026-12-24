@@ -56,3 +56,42 @@ function renderAttachments() {
     });
     lucide.createIcons();
 }
+
+//отправка правки
+const revisionForm = document.getElementById("revision-form");
+const urlParams = new URLSearchParams(window.location.search);
+const ticketId = urlParams.get("ticket_id");
+
+revisionForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!ticketId) {
+        alert("ID тикета не передан");
+        return;
+    }
+
+    const data = {
+        title: document.getElementById("revision-title").value,
+        description: document.getElementById("revision-description").value,
+        fix_description: document.getElementById("revision-fix-description").value,
+        release_version: document.getElementById("revision-release").value,
+        attachments: selectedFiles.map(f => f.name).join(", ")
+    };
+
+    try {
+        const response = await fetch(`/api/tickets/${ticketId}/revisions`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (response.ok) {
+            alert("Правка отправлена на проверку!");
+            window.location.href = `ticket_edited.html?id=${ticketId}`;
+        } else {
+            alert("Ошибка: " + (result.error || "не удалось отправить"));
+        }
+    } catch (error) {
+        alert("Ошибка сети!");
+    }
+});

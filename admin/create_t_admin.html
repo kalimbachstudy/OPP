@@ -64,5 +64,37 @@
         </script>
         <script src="create_t_admin.js"></script>
         <script src="deadline_modal.js"></script>
+        <script>
+            document.getElementById('create-ticket-form').addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const urlParams = new URLSearchParams(window.location.search);
+                const softwareId = urlParams.get('software_id') || 1;
+
+                const data = {
+                    name: document.getElementById('ticket-name').value,
+                    description: document.getElementById('ticket-description').value,
+                    steps: document.getElementById('ticket-steps').value,
+                    priority: document.getElementById('ticket-priority').value,
+                    software_id: softwareId
+                };
+
+                try {
+                    const response = await fetch('/api/tickets', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    if (response.ok) {
+                        alert("Тикет создан!");
+                        window.location.href = `tickets_list_admin.html?software_id=${softwareId}`;
+                    } else {
+                        alert("Ошибка при создании");
+                    }
+                } catch (error) {
+                    alert("Ошибка сети!");
+                }
+            });
+        </script>
     </body>
 </html>

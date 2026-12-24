@@ -6,6 +6,10 @@ let softwareData = [];
 let currentOrder = "new-first";
 let currentFilter = "all";
 
+function getTicketsListPage() {
+    return getCurrentRole() === "tester" ? "tickets_list_tester.html" : "tickets_list_admin.html";
+}
+
 function createCell(className, value) {
     const cell = document.createElement("p");
     cell.className = className;
@@ -66,14 +70,14 @@ function renderSoftware() {
         return;
     }
 
-    filteredSoftware.forEach(function(software) {
+    filteredSoftware.forEach(function (software) {
         const row = document.createElement("div");
         row.className = "software-row";
-        const name = createCell("software-name", software.name || "Без названия");
+        const name = createCell("software-name", software.software_name || "Без названия");
         const link = document.createElement("a");
         link.className = "software-actions";
         link.textContent = "--->";
-        link.href = "tickets_list_admin.html?id=" + encodeURIComponent(software.id);
+        link.href = getTicketsListPage() + "?software_id=" + encodeURIComponent(software.software_id);
         row.append(name, link);
         softwareList.appendChild(row);
     });

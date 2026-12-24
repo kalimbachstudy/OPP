@@ -33,8 +33,15 @@ loginForm.addEventListener("submit", function(event) {
             }
             return response.json();
         })
-        .then(function(data) {
-            window.location.href = "admin/home_admin.html";
+        .then(function (data) {
+            localStorage.setItem("userRole", data.role);
+            if (data.role === 'admin') {
+                window.location.href = "admin/home_admin.html";
+            } else if (data.role === 'tester') {
+                window.location.href = "tester/home_tester.html";
+            } else {
+                window.location.href = "admin/home_admin.html";
+            }
         })
         .catch(function(error) {
             if (error instanceof TypeError) {

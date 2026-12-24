@@ -2,6 +2,9 @@
     <head>
         <title>Страница тикета</title>
         <link rel="stylesheet" href="ticket_admin.css">
+        <link rel="stylesheet" href="../find_person/find_person_modal.css">
+        <link rel="stylesheet" href="../revisions_modal.css">
+        <link rel="stylesheet" href="../deadline_modal.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     </head>
     <body>
@@ -17,25 +20,21 @@
         <main>
             <form class="ticket-form" id="create-ticket-form">
                 <div class="form-field name-field">
-                    <div>Название:</div>
-                    <div></div> 
+                    <label for="ticket-name">Название:</label>
+                    <input type="text" id="ticket-name" name="name" placeholder="Название тикета" required>
                 </div>
                 <div class="form-field description-field">
                     <label for="ticket-description">Описание:</label>
-                    <textarea
-                        id="ticket-description"
-                        name="description"
-                        placeholder="Опишите проблему..."
-                        required
-                    ></textarea>
+                    <textarea id="ticket-description"
+                              name="description"
+                              placeholder="Опишите проблему..."
+                              required></textarea>
                 </div>
                 <div class="form-field steps-field">
                     <label for="ticket-steps">Шаги воспроизведения:</label>
-                    <textarea
-                        id="ticket-steps"
-                        name="steps"
-                        placeholder="Опишите последовательность действий..."
-                    ></textarea>
+                    <textarea id="ticket-steps"
+                              name="steps"
+                              placeholder="Опишите последовательность действий..."></textarea>
                 </div>
                 <div class="form-field priority-field">
                     <label for="ticket-priority">Приоритет:</label>
@@ -54,25 +53,22 @@
                             <span class="attachments-empty">Нет прикреплённых файлов</span>
                         </div>
                         <div class="attachment-actions">
-                            <input
-                                type="file"
-                                id="ticket-files"
-                                name="files"
-                                multiple
-                                hidden
-                            >
-                            <textarea
-                                id="ticket-links"
-                                name="links"
-                                placeholder="Добавить ссылку..."
-                            ></textarea>
+                            <input type="file"
+                                   id="ticket-files"
+                                   name="files"
+                                   multiple
+                                   hidden>
+                            <textarea id="ticket-links"
+                                      name="links"
+                                      placeholder="Добавить ссылку..."></textarea>
                         </div>
                     </div>
                 </div>
-            </form>      
+            </form>
+
             <div class="ticket-footer" id="developer-footer">
-                <button class="ticket-action-button">Статусы исправлений</button>
-                <a href="../revision_developer.html" class="ticket-action-button">Отправить на проверку</a>
+                <button class="ticket-action-button" id="ticket-fix-statuses">Статусы исправлений</button>
+                <a href="../revision_developer.html" class="ticket-action-button" id="send-to-check">Отправить на проверку</a>
             </div>
             <div class="ticket-footer" id="tester-footer">
                 <button class="ticket-action-button">Статусы изменений</button>
@@ -87,11 +83,65 @@
                 <button class="ticket-action-button primary">Закрыть тикет</button>
             </div>
         </main>
+        <div id="revisions-modal-container"></div>
+        <div id="modal-container"></div>
+        <div id="deadline-modal-container"></div>
+
         <script src="https://unpkg.com/lucide@latest"></script>
         <script>
             lucide.createIcons();
         </script>
         <script src="../shared/auth.js"></script>
         <script src="ticket.js"></script>
+        <script src="../revisions_modal.js"></script>
+        <script src="../find_person/find_person_modal.js"></script>
+        <script src="../deadline_modal.js"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", async function () {
+                const urlParams = new URLSearchParams(window.location.search);
+                const ticketId = urlParams.get('id');
+
+                // ссылка «Отправить на проверку» — с ticket_id
+                const sendLink = document.getElementById('send-to-check');
+                if (sendLink && ticketId) {
+                    sendLink.href = `../revision_developer.html?ticket_id=${encodeURIComponent(ticketId)}`;
+                }
+
+                if (!ticketId) {
+                    console.warn("ID тикета не передан в URL");
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/api/tickets/${ticketId}`);
+                    if (!response.ok) throw new Error("Тикет не найден");
+
+                    const ticket = await response.json();
+                    console.log("Данные с бэка:", ticket);
+
+                    const nameEl = document.getElementById('ticket-name');
+                    if (nameEl) nameEl.value = ticket.ticket_name || "";
+
+                    const descEl = document.getElementById('ticket-description');
+                    if (descEl) descEl.value = ticket.ticket_description || "";
+
+                    const stepsEl = document.getElementById('ticket-steps');
+                    if (stepsEl) stepsEl.value = ticket.playback_steps || "";
+
+                    const priorityEl = document.getElementById('ticket-priority');
+                    if (priorityEl) {
+                        const priorityMap = { 1: "low", 2: "medium", 3: "high", 4: "critical" };
+                        priorityEl.value = priorityMap[ticket.ticket_priority] || "medium";
+                    }
+
+                    const linksEl = document.getElementById('ticket-links');
+                    if (linksEl) linksEl.value = ticket.attachments || "";
+
+                } catch (error) {
+                    console.error("Ошибка загрузки тикета", error);
+                }
+            });
+        </script>
     </body>
 </html>

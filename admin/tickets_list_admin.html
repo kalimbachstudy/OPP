@@ -2,13 +2,13 @@
     <head>
         <title>Тикеты</title>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="tickets_list_admin.css">
+        <link rel="stylesheet" href="../admin/tickets_list_admin.css">
         <link rel="stylesheet" href="../notifications/notifications.css">
     </head>
     <body class="tickets-page">
         <aside class="sidebar">
             <nav class="sidebar-nav">
-                <a href="profile.html" class="sidebar-item">
+                <a href="../admin/profile.html" class="sidebar-item">
                     <i data-lucide="user-round"></i>
                     <span>Профиль</span>
                 </a>
@@ -20,7 +20,7 @@
                     <i data-lucide="bell"></i>
                     <span>Уведомления</span>
                 </div>
-                <a href="home_admin.html" class="sidebar-item">
+                <a href="home_tester.html" class="sidebar-item">
                     <i data-lucide="monitor"></i>
                     <span>ПО</span>
                 </a>
@@ -28,7 +28,7 @@
         </aside>
         <main class="tickets-main">
             <header class="top-bar">
-                <a href="home_admin.html" class="back-link">
+                <a href="home_tester.html" class="back-link">
                     <i data-lucide="arrow-left"></i>
                     <span>К списку ПО</span>
                 </a>
@@ -39,34 +39,28 @@
                     <div class="sort-group">
                         <div class="sort">
                             <i data-lucide="rotate-ccw-clock" class="rotate-ccw-clock"></i>
-                            <button class="sort-button">
-                                По обновлению
-                            </button>
+                            <button class="sort-button">По обновлению</button>
                             <div class="sort-menu">
                                 <button data-sort="new-first">Сначала новое</button>
                                 <button data-sort="old-first">Сначала старое</button>
-                            </div>                                                                                  
+                            </div>
                         </div>
                         <div class="sort2">
                             <i data-lucide="circle-chevron-down" class="circle-chevron-down"></i>
-                            <button class="sort-button">
-                                По статусу
-                            </button>
+                            <button class="sort-button">По статусу</button>
                             <div class="sort-menu">
                                 <button data-sort="active">активно</button>
                                 <button data-sort="closed">закрыто</button>
                                 <button data-sort="review">на рассмотрении</button>
-                            </div>                                                                                  
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="tickets-list"></div>
-                <div class="empty-state" hidden>
-                    Список пуст
-                </div>
+                <div class="empty-state" hidden>Список пуст</div>
             </section>
             <footer class="tickets-footer">
-                <a href="create_t_admin.html" class="create-ticket-button" id="create-ticket-button">
+                <a href="../admin/create_t_admin.html" class="create-ticket-button" id="create-ticket-button">
                     <i data-lucide="plus"></i>
                     <span>Завести тикет</span>
                 </a>
@@ -78,7 +72,6 @@
             lucide.createIcons();
         </script>
         <script src="../shared/auth.js"></script>
-        <script src="tickets_list_admin.js"></script>
-        <script src="../find_person/find_person_modal.js"></script>
+        <script src="../admin/tickets_list_admin.js"></script>
     </body>
 </html>

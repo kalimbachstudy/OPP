@@ -18,7 +18,7 @@
             <form class="profile-form" id="profile-form">
                 <div class="form-row">
                     <label for="full-name">ФИО:</label>
-                    <input type="text" id="full-name" name="full-name">
+                    <input type="text" id="full-name" name="full-name" placeholder="Иванов Иван Иванович">
                 </div>
                 <div class="form-row gender-row">
                     <label>Пол:</label>
@@ -34,17 +34,25 @@
                     </div>
                 </div>
                 <div class="form-row">
-                    <label for="position">Должность:</label>
-                    <input type="text" id="position" name="position">
+                    <label for="role">Должность:</label>
+                    <select id="role" name="role" style="width: 100%; max-width: 545px; height: 36px; padding: 0 14px; border: none; border-bottom: 2px solid var(--border); border-radius: 15px; outline: none; background: var(--field); color: var(--dark-green); font-family: inherit; font-size: 14px;">
+                        <option value="" disabled selected>Выберите роль</option>
+                        <option value="1">Тестировщик</option>
+                        <option value="2">Разработчик</option>
+                        <option value="3">Администратор</option>
+                    </select>
                 </div>
                 <div class="form-row">
                     <label for="email">Почта:</label>
-                    <input type="email" id="email" name="email">
+                    <input type="email" id="email" name="email" placeholder="example@mail.com">
                 </div>
             </form>
             <div class="profile-actions">
                 <button type="submit" form="profile-form" class="create-button">
                     Сохранить
+                </button>
+                <button type="button" class="leave-button" id="leave-button">
+                    Выйти из аккаунта
                 </button>
             </div>
         </main>
@@ -52,5 +60,6 @@
         <script>
             lucide.createIcons();
         </script>
+        <script src="profile.js"></script>
     </body>
 </html>

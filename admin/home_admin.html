@@ -67,5 +67,13 @@
         <script>
             lucide.createIcons();
         </script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const btn = document.getElementById("create-software-button");
+                if (btn && !hasRole("admin")) {
+                    btn.style.display = "none";
+                }
+            });
+        </script>
     </body>
 </html>

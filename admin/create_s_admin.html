@@ -36,7 +36,7 @@
                 <div class="form-field developers-field">
                     <label for="developers">Добавить тестеров \ разработчиков</label>
                     <div class="people-input">
-                        <button type="button" class="add-person"  id="open-employee-modal" title="Добавить человека">
+                        <button type="button" class="add-person" id="open-employee-modal" title="Добавить человека">
                             <i data-lucide="user-round-plus"></i>
                         </button>
                         <textarea id="developers" name="developers" placeholder="никого..."></textarea>
@@ -67,5 +67,35 @@
         </script>
 
         <script src="../find_person/find_person_modal.js"></script>
+
+        <script>
+            document.querySelector('.action-button').addEventListener('click', async function (e) {
+                e.preventDefault();
+                const data = {
+                    name: document.getElementById('software-name').value,
+                    description: document.getElementById('description').value,
+                    owner: document.getElementById('owner').value,
+                    repository: document.getElementById('repository').value,
+                    technical_task: document.getElementById('technical-task').value,
+                    developers: document.getElementById('developers').value
+                };
+                try {
+                    const response = await fetch('/api/software', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    if (response.ok) {
+                        alert('ПО успешно создано!');
+                        window.location.href = 'home_admin.html';
+                    } else {
+                        const err = await response.json();
+                        alert('Ошибка: ' + err.error);
+                    }
+                } catch (error) {
+                    alert('Ошибка сети!');
+                }
+            });
+        </script>
     </body>
 </html>

@@ -165,12 +165,14 @@ body {
 .profile-actions {
     margin-top: 32px;
     display: flex;
+    flex-direction: row;
+    gap: 25px;
     justify-content: flex-end;
 }
 
 .create-button {
-    width: 175px;
-    height: 55px;
+    width: 170px;
+    height: 60px;
     border: 2px solid var(--dark-green);
     border-radius: 17px;
     background: var(--dark-brown);
@@ -182,6 +184,25 @@ body {
 }
 
 .create-button:hover {
-    background: var(--brown);
+    border: 4px solid var(--dark-green);
+    font-size: 19px;
+}
+
+.leave-button {
+    width: 170px;
+    height: 60px;
+    border: 2px solid var(--dark-green);
+    border-radius: 17px;
+    background: var(--dark-brown);
+    color: var(--body);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.leave-button:hover {
+    background: var(--dark-green);
+
 }
 
