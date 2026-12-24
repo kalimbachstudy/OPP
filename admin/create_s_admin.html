@@ -39,7 +39,7 @@
                         <button type="button" class="add-person" id="open-employee-modal" title="Добавить человека">
                             <i data-lucide="user-round-plus"></i>
                         </button>
-                        <textarea id="developers" name="developers" placeholder="никого..."></textarea>
+                        <div id="developers" class="developers-list"></div>
                     </div>
                 </div>
 
@@ -69,6 +69,37 @@
         <script src="../find_person/find_person_modal.js"></script>
 
         <script>
+            const developersList = document.getElementById("developers");
+            let selectedDevelopers = [];
+            document.addEventListener("employeesSelected", function(event) {
+                const employees = event.detail.employees;
+                employees.forEach(employee => {
+                    const alreadySelected = selectedDevelopers.some(
+                        selected => selected.id === employee.id
+                    );
+                    if (!alreadySelected) {
+                        selectedDevelopers.push(employee);
+                    }
+                });
+                renderSelectedDevelopers();
+            });
+            function renderSelectedDevelopers() {
+                developersList.innerHTML = "";
+                if (selectedDevelopers.length === 0) {
+                    developersList.textContent = "Никого не выбрано";
+                    return;
+                }
+                selectedDevelopers.forEach(employee => {
+                    const item = document.createElement("div");
+                    item.className = "selected-developer";
+                    const name = document.createElement("span");
+                    name.textContent = employee.name;
+                    const role = document.createElement("span");
+                    role.textContent = employee.role;
+                    item.append(name, role);
+                    developersList.appendChild(item);
+                });
+            }
             document.querySelector('.action-button').addEventListener('click', async function (e) {
                 e.preventDefault();
                 const data = {

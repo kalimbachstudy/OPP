@@ -1,8 +1,5 @@
-
 const modalContainer = document.querySelector("#modal-container");
-
 let selectedModalTrigger = null;
-
 fetch("../find_person/find_person_modal.html")
     .then(response => {
         if (!response.ok) {
@@ -26,10 +23,53 @@ fetch("../find_person/find_person_modal.html")
             console.error("Не найдены элементы модального окна");
             return;
         }
+        function renderEmployees(employees) {
+            employeeList.innerHTML = "";
+            employees.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+            employees.forEach(employee => {
+                const item = document.createElement("label");
+                item.className = "employee-item";
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.value = employee.id;
+                checkbox.dataset.name = employee.name;
+                const name = document.createElement("span");
+                name.className = "employee-name";
+                name.textContent = employee.name;
+                checkbox.dataset.role = employee.role || "Роль не указана";
+                const role = document.createElement("span");
+                role.className = "employee-role";
+                role.textContent = employee.role || "Роль не указана";
+                item.append(checkbox, name, role);
+                employeeList.appendChild(item);
+            });
+        }
+        async function loadEmployees() {
+            employeeList.innerHTML = "Загрузка пользователей...";
+            try {
+                const response = await fetch("/api/users", {
+                    method: "GET",
+                    credentials: "include"
+                });
+                if (!response.ok) {
+                    throw new Error("Не удалось загрузить пользователей");
+                }
+                const employees = await response.json();
+                if (!Array.isArray(employees)) {
+                    throw new Error("Сервер вернул данные в неправильном формате");
+                }
+                renderEmployees(employees);
+            } catch (error) {
+                employeeList.textContent = error.message;
+                console.error(error);
+            }
+        }
 
         function openModal(button) {
             selectedModalTrigger = button;
             modal.classList.add("active");
+            employeeSearch.value = "";
+            loadEmployees();
         }
 
         function closeModal() {
@@ -74,7 +114,8 @@ fetch("../find_person/find_person_modal.html")
 
                 return {
                     id: input.value,
-                    name: input.dataset.name || label?.textContent.trim() || employeeItem?.textContent.trim()
+                    name: input.dataset.name,
+                    role: input.dataset.role
                 };
             });
 
