@@ -1,18 +1,19 @@
 import os
-import psycopg2
+import pymysql
 
 def get_connection():
-    return psycopg2.connect(
-        dbname="opp_bd",
-        user="postgres",
-        password=os.environ.get("PGPASSWORD", ""),
+    return pymysql.connect(
         host="localhost",
-        port="5432"
+        user="root",
+        password=os.environ.get("MYSQL_PASSWORD", ""),
+        database="opp_bd",
+        port=3306,
+        cursorclass=pymysql.cursors.DictCursor
     )
 
 def main():
     conn = get_connection()
-    conn.autocommit = True
+    conn.autocommit(True)
     
     base_dir = os.path.dirname(os.path.abspath(__file__))
     sql_file_path = os.path.join(base_dir, "request.sql")

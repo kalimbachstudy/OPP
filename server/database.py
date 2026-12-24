@@ -1,10 +1,13 @@
-import psycopg2
-from psycopg2.extras import RealDictCursor
+import pymysql
 
 def get_db():
-    conn = psycopg2.connect(
-        dbname="opp_bd", user="postgres",
-        password="", host="localhost", port="5432"
+    conn = pymysql.connect(
+        host="gorbunew.beget.tech",
+        user="gorbunew_opp_bd",
+        password="opp_bd_1234",
+        database="gorbunew_opp_bd",
+        port=3306,
+        cursorclass=pymysql.cursors.DictCursor,
+        autocommit=False
     )
-    conn.cursor_factory = RealDictCursor
     return conn

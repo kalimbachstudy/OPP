@@ -29,7 +29,7 @@ def login():
     login_val = data.get("login")
     password_val = data.get("password")
 
-# подключение к бд
+    # подключение к бд
     conn = get_db()
     cur = conn.cursor()
     cur.execute("""
@@ -42,10 +42,16 @@ def login():
     user = cur.fetchone()
     cur.close(); conn.close()
 
-# документики предъявите
+    # документики предъявите
     if user:
+        role_map = {
+            "администратор": "admin",
+            "разработчик": "developer",
+            "тестировщик": "tester",
+        }
+        role = role_map.get(user["role_name"], "admin")
         session["user_id"] = user["user_id"]
-        return jsonify({"status": "ok", "role": user["role_name"]})
+        return jsonify({"status": "ok", "role": role})
     return jsonify({"error": "Неверный логин или пароль"}), 401
 
 # по
@@ -78,18 +84,20 @@ def create_software():
     try:
         owner_id = None
         if owner_name:
+            # MySQL: INSERT ... ON DUPLICATE KEY UPDATE + SELECT вместо RETURNING
             cur.execute("""
-                INSERT INTO product_owner (owner_name) VALUES (%s) 
-                ON CONFLICT (owner_name) DO UPDATE SET owner_name = EXCLUDED.owner_name
-                RETURNING product_owner_id
+                INSERT INTO product_owner (owner_name) VALUES (%s)
+                ON DUPLICATE KEY UPDATE owner_name = VALUES(owner_name)
             """, (owner_name,))
+            cur.execute("SELECT product_owner_id FROM product_owner WHERE owner_name = %s", (owner_name,))
             owner_id = cur.fetchone()["product_owner_id"]
 
+        # MySQL: INSERT + lastrowid вместо RETURNING
         cur.execute("""
             INSERT INTO software (software_name, software_description, product_owner_id, repository_link, ts_link)
-            VALUES (%s, %s, %s, %s, %s) RETURNING software_id
+            VALUES (%s, %s, %s, %s, %s)
         """, (name, desc, owner_id, repo_link, ts_link))
-        software_id = cur.fetchone()["software_id"]
+        software_id = cur.lastrowid
 
         if users_text:
             names = [n.strip() for n in users_text.replace('\n', ',').split(',') if n.strip()]
@@ -97,14 +105,15 @@ def create_software():
                 parts = full_name.split()
                 if len(parts) >= 2:
                     surname, name_part = parts[0], parts[1]
-                    cur.execute("SELECT user_id, role_id FROM users WHERE user_surname ILIKE %s AND user_name ILIKE %s", (surname, name_part))
+                    # MySQL: LIKE вместо ILIKE (при collation utf8mb4_unicode_ci регистронезависимо)
+                    cur.execute("SELECT user_id, role_id FROM users WHERE user_surname LIKE %s AND user_name LIKE %s", (surname, name_part))
                     user = cur.fetchone()
                     if user:
                         uid = user["user_id"]
                         if user["role_id"] == 1:
-                            cur.execute("INSERT INTO software_tester (software_id, tester_id) VALUES (%s, %s) ON CONFLICT DO NOTHING", (software_id, uid))
+                            cur.execute("INSERT IGNORE INTO software_tester (software_id, tester_id) VALUES (%s, %s)", (software_id, uid))
                         elif user["role_id"] == 2:
-                            cur.execute("INSERT INTO software_dev (software_id, dev_id) VALUES (%s, %s) ON CONFLICT DO NOTHING", (software_id, uid))
+                            cur.execute("INSERT IGNORE INTO software_dev (software_id, dev_id) VALUES (%s, %s)", (software_id, uid))
 
         conn.commit()
         return jsonify({"status": "ok", "software_id": software_id}), 201
@@ -145,10 +154,10 @@ def update_software(sw_id):
         owner_id = None
         if owner_name:
             cur.execute("""
-                INSERT INTO product_owner (owner_name) VALUES (%s) 
-                ON CONFLICT (owner_name) DO UPDATE SET owner_name = EXCLUDED.owner_name
-                RETURNING product_owner_id
+                INSERT INTO product_owner (owner_name) VALUES (%s)
+                ON DUPLICATE KEY UPDATE owner_name = VALUES(owner_name)
             """, (owner_name,))
+            cur.execute("SELECT product_owner_id FROM product_owner WHERE owner_name = %s", (owner_name,))
             owner_id = cur.fetchone()["product_owner_id"]
 
         cur.execute("""
@@ -205,8 +214,7 @@ def get_ticket_by_id(ticket_id):
         WHERE t.ticket_id = %s
     """, (ticket_id,))
     ticket = cur.fetchone()
-    cur.close()
-    conn.close()
+    cur.close(); conn.close()
     
     if ticket:
         return jsonify(ticket)
@@ -231,15 +239,15 @@ def create_ticket():
     try:
         cur.execute("""
             INSERT INTO ticket (ticket_name, ticket_description, playback_steps, ticket_priority, ticket_status, software_id)
-            VALUES (%s, %s, %s, %s, 'активен', %s) RETURNING ticket_id
+            VALUES (%s, %s, %s, %s, 'активен', %s)
         """, (name, desc, steps, priority, sw_id))
-        ticket_id = cur.fetchone()["ticket_id"]
+        ticket_id = cur.lastrowid
 
         cur.execute("""
             INSERT INTO ticket_changes (ticket_id, type_id, content_of_change, author_of_change)
-            VALUES (%s, 1, 'Создание тикета', %s) RETURNING ticket_changes_id
+            VALUES (%s, 1, 'Создание тикета', %s)
         """, (ticket_id, user_id))
-        change_id = cur.fetchone()["ticket_changes_id"]
+        change_id = cur.lastrowid
 
         cur.execute("SELECT tester_id as uid FROM software_tester WHERE software_id = %s UNION SELECT dev_id FROM software_dev WHERE software_id = %s", (sw_id, sw_id))
         recipients = cur.fetchall()
@@ -279,7 +287,7 @@ def get_notifications():
 def read_notification(notif_id):
     conn = get_db()
     cur = conn.cursor()
-    cur.execute("UPDATE notification_history SET is_read = TRUE, read_at = CURRENT_TIMESTAMP WHERE notification_id = %s", (notif_id,))
+    cur.execute("UPDATE notification_history SET is_read = 1, read_at = CURRENT_TIMESTAMP WHERE notification_id = %s", (notif_id,))
     conn.commit()
     cur.close(); conn.close()
     return jsonify({"status": "ok"})
@@ -289,7 +297,7 @@ def read_all_notifications():
     user_id = get_current_user_id()
     conn = get_db()
     cur = conn.cursor()
-    cur.execute("UPDATE notification_history SET is_read = TRUE, read_at = CURRENT_TIMESTAMP WHERE recipient_id = %s AND is_read = FALSE", (user_id,))
+    cur.execute("UPDATE notification_history SET is_read = 1, read_at = CURRENT_TIMESTAMP WHERE recipient_id = %s AND is_read = 0", (user_id,))
     conn.commit()
     cur.close(); conn.close()
     return jsonify({"status": "ok"})
@@ -397,9 +405,9 @@ def create_new_user():
     try:
         cur.execute("""
             INSERT INTO users (user_name, user_surname, user_patronymic, role_id, sex, email) 
-            VALUES (%s, %s, %s, %s, %s, %s) RETURNING user_id
+            VALUES (%s, %s, %s, %s, %s, %s)
         """, (name, surname, patronymic, role_id, sex, email))
-        user_id = cur.fetchone()["user_id"]
+        user_id = cur.lastrowid
 
         login_base = f"{transliterate(surname)}_{transliterate(name)}"
         login = f"{login_base}_{user_id}".lower().replace(" ", "")
